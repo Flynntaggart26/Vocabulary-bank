@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YDT Vocabulary Master ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#ff6b9d;--pink-light:#ffe0ec;--purple:#c084fc;--purple-light:#f3e8ff;
+  --blue:#60a5fa;--blue-light:#dbeafe;--mint:#34d399;--mint-light:#d1fae5;
+  --orange:#fb923c;--orange-light:#ffedd5;--coral:#f87171;--coral-light:#fee2e2;
+  --yellow:#fbbf24;--yellow-light:#fef3c7;
+  --bg:#faf5ff;--card:#fff;--text:#1e1b4b;--text2:#6b7280;
+  --border:#e9d5ff;--shadow:0 4px 20px rgba(139,92,246,.12);
+  --shadow-hover:0 8px 30px rgba(139,92,246,.2);
+  --radius:20px;--radius-sm:12px;--radius-xs:8px;
+  --gradient:linear-gradient(135deg,#c084fc,#60a5fa);
+  --gradient2:linear-gradient(135deg,#ff6b9d,#fb923c);
+  --gradient3:linear-gradient(135deg,#34d399,#60a5fa);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+/* ===== NAVBAR ===== */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;height:68px;gap:12px}
+.navbar-brand{font-size:1.3rem;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;letter-spacing:-.5px}
+.nav-tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{background:transparent;border:2px solid transparent;padding:8px 18px;border-radius:50px;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--text2);white-space:nowrap;transition:all .3s;font-family:inherit}
+.nav-tab:hover{background:var(--purple-light);color:var(--purple)}
+.nav-tab.active{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(192,132,252,.3)}
+.nav-tab .sublabel{display:block;font-size:.6rem;opacity:.7;font-weight:600;margin-top:1px}
+
+/* ===== MAIN ===== */
+.main{max-width:1100px;margin:0 auto;padding:24px 16px 100px}
+.page{display:none;animation:pageIn .4s ease}
+.page.active{display:block}
+
+/* ===== SECTION HEADERS ===== */
+.section-header{margin-bottom:28px;text-align:center}
+.section-header h2{font-size:1.8rem;font-weight:900}
+.section-header p{color:var(--text2);margin-top:4px;font-size:.95rem}
+
+/* ===== CONTROLS ===== */
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;align-items:center}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box input{width:100%;padding:12px 18px 12px 44px;border:2px solid var(--border);border-radius:50px;font-size:.9rem;background:var(--card);font-family:inherit;transition:all .3s;box-shadow:var(--shadow)}
+.search-box input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(192,132,252,.15)}
+.search-box .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px}
+.filter-chip{padding:8px 16px;border-radius:50px;border:2px solid var(--border);background:var(--card);cursor:pointer;font-size:.78rem;font-weight:700;color:var(--text2);transition:all .3s;font-family:inherit}
+.filter-chip:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-1px)}
+.filter-chip.active{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(192,132,252,.25)}
+
+/* ===== BADGES ===== */
+.badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.badge-c1{background:var(--purple-light);color:#9333ea}
+.badge-b2{background:var(--blue-light);color:#2563eb}
+.badge-advanced{background:var(--pink-light);color:#db2777}
+.badge-useful{background:var(--mint-light);color:#059669}
+.badge-lifesaver{background:var(--orange-light);color:#ea580c}
+.badge-ydt{background:#e0e7ff;color:#4f46e5}
+
+/* ===== WORD CARDS ===== */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.word-card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);border:2px solid transparent;transition:all .3s;position:relative;overflow:hidden}
+.word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
+.word-card:nth-child(4n+1)::before{background:var(--gradient)}
+.word-card:nth-child(4n+2)::before{background:var(--gradient2)}
+.word-card:nth-child(4n+3)::before{background:var(--gradient3)}
+.word-card:nth-child(4n)::before{background:linear-gradient(135deg,#fbbf24,#f87171)}
+.word-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--border)}
+.word-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.word-card .word-title{font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.word-card .pos{color:var(--text2);font-size:.78rem;font-weight:600;margin-bottom:4px}
+.word-card .turkish-meaning{font-size:.92rem;font-weight:700;color:var(--purple);margin-bottom:10px}
+.word-card .example{background:var(--bg);border-radius:var(--radius-sm);padding:12px 14px;font-size:.82rem;line-height:1.6}
+.word-card .example-tr{color:var(--text2);font-size:.8rem;margin-top:6px;font-style:italic}
+.word-card .example-label{font-weight:800;color:var(--pink);font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.category-section{margin-bottom:36px}
+.category-section h3{font-size:1.05rem;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ===== FLASHCARD PAGE ===== */
+.fc-category-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;justify-content:center}
+.flashcard-progress{width:100%;background:var(--border);border-radius:50px;height:10px;margin-bottom:8px;overflow:hidden}
+.flashcard-progress-bar{height:100%;background:var(--gradient);border-radius:50px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.flashcard-stats{display:flex;gap:18px;font-size:.85rem;color:var(--text2);margin-bottom:20px;flex-wrap:wrap;justify-content:center;font-weight:700}
+.flashcard-container{display:flex;flex-direction:column;align-items:center;margin:0 auto;max-width:540px}
+.flashcard-scene{width:100%;perspective:1200px;margin-bottom:24px}
+.flashcard-wrapper{position:relative;width:100%;min-height:440px}
+.flashcard{width:100%;min-height:440px;position:relative;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;top:0;left:0;width:100%;min-height:440px;backface-visibility:hidden;border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow-hover);overflow:hidden}
+.flashcard-front{background:var(--gradient);color:#fff}
+.flashcard-front::after{content:'';position:absolute;bottom:-40px;right:-40px;width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:50%}
+.flashcard-front::before{content:'';position:absolute;top:-30px;left:-30px;width:80px;height:80px;background:rgba(255,255,255,.08);border-radius:50%}
+.flashcard-back{background:var(--card);border:3px solid var(--border);transform:rotateY(180deg)}
+.flashcard-front .fc-word{font-size:2.2rem;font-weight:900;letter-spacing:1px;z-index:1}
+.flashcard-front .fc-prompt{font-size:.95rem;color:rgba(255,255,255,.85);margin-top:16px;font-weight:600;z-index:1}
+.flashcard-front .fc-pos{font-size:.8rem;color:rgba(255,255,255,.6);font-weight:600;font-style:italic;z-index:1}
+.flashcard-back .fc-turkish{font-size:1.4rem;font-weight:900;color:var(--purple);margin-bottom:10px}
+.flashcard-back .fc-def{font-size:.88rem;color:var(--text2);margin-bottom:14px;line-height:1.5;font-weight:600}
+.flashcard-back .fc-example{background:var(--bg);padding:12px;border-radius:var(--radius-sm);font-size:.82rem;text-align:left;width:100%;margin-bottom:6px;line-height:1.6;font-weight:600}
+.flashcard-back .fc-example-tr{font-size:.78rem;color:var(--text2);text-align:left;width:100%;margin-bottom:10px;font-style:italic}
+.flashcard-back .fc-synonym{font-size:.8rem;color:var(--pink);font-weight:700}
+.flashcard-back .fc-tip{font-size:.78rem;color:var(--orange);margin-top:8px;text-align:left;width:100%;background:var(--orange-light);padding:10px 14px;border-radius:var(--radius-sm);font-weight:600;line-height:1.5}
+
+/* Typing area */
+.fc-type-area{width:100%;margin-bottom:20px;text-align:center}
+.fc-type-area label{display:block;font-size:.85rem;font-weight:700;color:var(--text2);margin-bottom:8px}
+.fc-type-input{width:100%;max-width:400px;padding:14px 20px;border:2px dashed var(--purple);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;font-weight:700;text-align:center;background:var(--purple-light);color:var(--text);transition:all .3s}
+.fc-type-input:focus{outline:none;border-style:solid;box-shadow:0 0 0 4px rgba(192,132,252,.15);background:#fff}
+.fc-type-input::placeholder{color:#c4b5fd;font-weight:600}
+.fc-type-hint{font-size:.75rem;color:var(--text2);margin-top:6px;font-weight:600}
+.fc-reveal-btn{margin-top:12px;padding:12px 32px;border:none;border-radius:50px;background:var(--gradient);color:#fff;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .3s;font-family:inherit;box-shadow:0 4px 15px rgba(192,132,252,.3)}
+.fc-reveal-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,132,252,.4)}
+.fc-reveal-btn:active{transform:scale(.96)}
+
+/* Flashcard action buttons */
+.flashcard-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fc-btn{padding:12px 24px;border-radius:50px;border:none;font-size:.85rem;font-weight:800;cursor:pointer;transition:all .3s;font-family:inherit;letter-spacing:.3px}
+.fc-btn:hover{transform:translateY(-2px)}
+.fc-btn:active{transform:scale(.95)}
+.fc-btn-know{background:var(--mint);color:#fff;box-shadow:0 4px 12px rgba(52,211,153,.3)}
+.fc-btn-know:hover{background:#10b981}
+.fc-btn-learning{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(251,146,60,.3)}
+.fc-btn-learning:hover{background:#ea580c}
+.fc-btn-nav{background:var(--card);color:var(--purple);border:2px solid var(--purple)}
+.fc-btn-nav:hover{background:var(--purple);color:#fff}
+.fc-btn-shuffle{background:var(--pink-light);color:var(--pink);border:2px solid var(--pink)}
+.fc-btn-shuffle:hover{background:var(--pink);color:#fff}
+.fc-btn-reset{background:var(--coral-light);color:var(--coral);border:2px solid var(--coral)}
+.fc-btn-reset:hover{background:var(--coral);color:#fff}
+.fc-btn-review{background:#e0e7ff;color:#4f46e5;border:2px solid #4f46e5}
+.fc-btn-review:hover{background:#4f46e5;color:#fff}
+
+/* ===== QUIZ PAGE ===== */
+.quiz-setup{text-align:center;padding:40px 20px}
+.quiz-setup h2{font-size:1.6rem;font-weight:900;margin-bottom:8px}
+.quiz-setup p{color:var(--text2);margin-bottom:28px;font-weight:600}
+.quiz-options-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
+.quiz-opt{padding:14px 28px;border:2px solid var(--border);border-radius:50px;background:var(--card);cursor:pointer;font-size:.9rem;font-weight:700;transition:all .3s;font-family:inherit}
+.quiz-opt:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-2px)}
+.quiz-opt.selected{background:var(--gradient);color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(192,132,252,.3)}
+.quiz-start-btn{padding:14px 40px;background:var(--gradient);color:#fff;border:none;border-radius:50px;font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .3s;font-family:inherit;box-shadow:0 4px 15px rgba(192,132,252,.3)}
+.quiz-start-btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(192,132,252,.4)}
+.quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.quiz-progress .counter{font-size:.88rem;color:var(--text2);font-weight:700}
+.quiz-progress .score{font-size:.88rem;font-weight:800;color:var(--purple)}
+.quiz-bar{flex:1;height:8px;background:var(--border);border-radius:50px;overflow:hidden;min-width:100px}
+.quiz-bar-fill{height:100%;background:var(--gradient);transition:width .4s}
+.quiz-card{background:var(--card);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-hover);border:2px solid var(--border);max-width:700px;margin:0 auto}
+.quiz-question-text{font-size:1.08rem;line-height:1.8;margin-bottom:28px;font-weight:700}
+.quiz-question-text .blank{display:inline-block;min-width:100px;border-bottom:3px dashed var(--purple);padding:0 4px;font-weight:900;color:var(--purple)}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{padding:16px 20px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--card);cursor:pointer;font-size:.92rem;font-weight:700;transition:all .3s;display:flex;align-items:center;gap:12px;font-family:inherit}
+.quiz-option:hover:not(.disabled){border-color:var(--purple);background:var(--purple-light);transform:translateX(4px)}
+.quiz-option .opt-letter{width:32px;height:32px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;flex-shrink:0;transition:all .3s}
+.quiz-option.correct{border-color:var(--mint);background:var(--mint-light)}
+.quiz-option.correct .opt-letter{background:var(--mint);color:#fff}
+.quiz-option.wrong{border-color:var(--coral);background:var(--coral-light)}
+.quiz-option.wrong .opt-letter{background:var(--coral);color:#fff}
+.quiz-option.disabled{cursor:default}
+.quiz-option.disabled:not(.correct):not(.wrong){opacity:.45}
+.quiz-explanation{margin-top:20px;padding:18px;border-radius:var(--radius-sm);background:var(--blue-light);border-left:4px solid var(--blue);font-size:.88rem;line-height:1.6;display:none;font-weight:600}
+.quiz-explanation.show{display:block;animation:fadeIn .3s ease}
+.quiz-explanation .exp-tr{color:var(--text2);font-size:.82rem;margin-top:8px;font-style:italic}
+.quiz-nav-btns{display:flex;gap:12px;margin-top:24px;justify-content:center;flex-wrap:wrap}
+.quiz-nav-btn{padding:12px 32px;border-radius:50px;border:none;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .3s;font-family:inherit}
+.quiz-nav-btn:hover{transform:translateY(-2px)}
+.quiz-next-btn{background:var(--gradient);color:#fff;box-shadow:0 4px 15px rgba(192,132,252,.3)}
+.quiz-restart-btn{background:var(--gradient2);color:#fff;box-shadow:0 4px 15px rgba(255,107,157,.3)}
+.quiz-review-btn{background:var(--orange);color:#fff}
+.quiz-results{text-align:center;padding:40px 20px}
+.quiz-results h2{font-size:1.6rem;font-weight:900;margin-bottom:8px}
+.quiz-results .score-big{font-size:3.5rem;font-weight:900;margin:16px 0}
+.quiz-results .score-big.perfect{background:var(--gradient3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.quiz-results .score-pct{font-size:1.2rem;font-weight:800;margin:8px 0 28px}
+
+/* ===== KEY TIPS ===== */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.tip-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:2px solid transparent;position:relative;overflow:hidden;transition:all .3s}
+.tip-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.tip-card:nth-child(1)::before{background:var(--gradient)}
+.tip-card:nth-child(2)::before{background:var(--gradient2)}
+.tip-card:nth-child(3)::before{background:var(--gradient3)}
+.tip-card:nth-child(4)::before{background:linear-gradient(135deg,#fbbf24,#f87171)}
+.tip-card:nth-child(5)::before{background:linear-gradient(135deg,#06b6d4,#8b5cf6)}
+.tip-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.tip-card h3{font-size:1rem;font-weight:800;margin-bottom:14px}
+.tip-card ul{list-style:none;padding:0}
+.tip-card li{padding:10px 0;border-bottom:1px solid var(--border);font-size:.88rem;line-height:1.5;font-weight:600}
+.tip-card li:last-child{border-bottom:none}
+.tip-card li::before{content:'🌸';margin-right:8px}
+.tip-card .tip-tr{color:var(--text2);font-size:.8rem;font-style:italic;display:block;margin-top:4px}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.page.active{animation:pageIn .4s ease}
+.word-card{animation:fadeIn .4s ease both}
+.word-grid .word-card:nth-child(1){animation-delay:.02s}
+.word-grid .word-card:nth-child(2){animation-delay:.04s}
+.word-grid .word-card:nth-child(3){animation-delay:.06s}
+.word-grid .word-card:nth-child(4){animation-delay:.08s}
+.word-grid .word-card:nth-child(5){animation-delay:.10s}
+.word-grid .word-card:nth-child(6){animation-delay:.12s}
+.quiz-card{animation:popIn .3s ease}
+.tip-card{animation:fadeIn .4s ease both}
+.tip-card:nth-child(1){animation-delay:.05s}
+.tip-card:nth-child(2){animation-delay:.1s}
+.tip-card:nth-child(3){animation-delay:.15s}
+.tip-card:nth-child(4){animation-delay:.2s}
+.tip-card:nth-child(5){animation-delay:.25s}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text2);font-weight:700}
+.empty-state .empty-icon{font-size:3.5rem;margin-bottom:12px}
+.footer{text-align:center;padding:28px;color:var(--text2);font-size:.8rem;font-weight:600;border-top:1px solid var(--border);margin-top:40px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .navbar{height:auto;min-height:56px;flex-wrap:wrap;padding:10px 14px;gap:8px}
+  .navbar-brand{font-size:1.1rem}
+  .nav-tabs{width:100%;justify-content:flex-start;padding:4px 0}
+  .nav-tab{padding:6px 14px;font-size:.75rem}
+  .main{padding:16px 12px 60px}
+  .word-grid{grid-template-columns:1fr}
+  .tips-grid{grid-template-columns:1fr}
+  .flashcard-face{padding:24px 18px}
+  .flashcard-front .fc-word{font-size:1.6rem}
+  .quiz-card{padding:20px}
+  .flashcard-wrapper{min-height:480px}
+  .flashcard-face{min-height:480px}
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">✨ YDT Vocabulary</div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-page="words" onclick="showPage('words',this)">📖 WORDS<span class="sublabel">KELİMELER</span></button>
+    <button class="nav-tab" data-page="flashcards" onclick="showPage('flashcards',this)">🃏 FLASHCARDS<span class="sublabel">KELİME KARTLARI</span></button>
+    <button class="nav-tab" data-page="fillblank" onclick="showPage('fillblank',this)">📝 FILL THE BLANK<span class="sublabel">BOŞLUK DOLDURMA</span></button>
+    <button class="nav-tab" data-page="tips" onclick="showPage('tips',this)">💡 KEY TIPS<span class="sublabel">İPUÇLARI</span></button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ===== WORDS PAGE ===== -->
+<div id="page-words" class="page active">
+  <div class="section-header">
+    <h2>📖 Vocabulary List</h2>
+    <p>B2–C1 academic vocabulary for YDT exam preparation</p>
+  </div>
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="wordSearch" placeholder="Search words or Turkish meanings..." oninput="filterWords()">
+    </div>
+    <div class="filter-chips" id="wordFilters">
+      <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-chip" onclick="setFilter('Advanced',this)">Advanced (C1)</button>
+      <button class="filter-chip" onclick="setFilter('Useful Vocabulary',this)">Useful (B2–C1)</button>
+      <button class="filter-chip" onclick="setFilter('Lifesavers',this)">Lifesavers (B2–C1)</button>
+      <button class="filter-chip" onclick="setFilter('Everybody Should Know for YDT',this)">Core YDT (B2)</button>
+    </div>
+  </div>
+  <div id="wordsContainer"></div>
+</div>
+
+<!-- ===== FLASHCARDS PAGE ===== -->
+<div id="page-flashcards" class="page">
+  <div class="section-header">
+    <h2>🃏 Flashcards</h2>
+    <p>Type your answer, then flip to check!</p>
+  </div>
+  <div class="fc-category-bar">
+    <button class="filter-chip active" onclick="setFCFilter('all',this)">All Words</button>
+    <button class="filter-chip" onclick="setFCFilter('Advanced',this)">Advanced</button>
+    <button class="filter-chip" onclick="setFCFilter('Useful Vocabulary',this)">Useful</button>
+    <button class="filter-chip" onclick="setFCFilter('Lifesavers',this)">Lifesavers</button>
+    <button class="filter-chip" onclick="setFCFilter('Everybody Should Know for YDT',this)">Core YDT</button>
+  </div>
+  <div class="flashcard-progress"><div class="flashcard-progress-bar" id="fcProgressBar" style="width:0%"></div></div>
+  <div class="flashcard-stats">
+    <span>📊 <b id="fcCurrent">0</b> / <b id="fcTotal">0</b></span>
+    <span>✅ Known: <b id="fcKnown">0</b></span>
+    <span>🔄 Learning: <b id="fcLearning">0</b></span>
+  </div>
+  <div class="flashcard-container">
+    <div class="flashcard-scene">
+      <div class="flashcard-wrapper">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front" id="fcFront"></div>
+          <div class="flashcard-face flashcard-back" id="fcBack"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-type-area" id="fcTypeArea">
+      <label>✍️ Type the Turkish meaning, then click Reveal:</label>
+      <input type="text" class="fc-type-input" id="fcTypeInput" placeholder="Türkçe anlamını yazın..." onkeydown="if(event.key==='Enter')revealCard()">
+      <div class="fc-type-hint">Press Enter or click Reveal to check your answer</div>
+      <button class="fc-reveal-btn" onclick="revealCard()">🔮 Reveal Answer</button>
+    </div>
+    <div class="flashcard-actions" id="fcActions" style="display:none">
+      <button class="fc-btn fc-btn-nav" onclick="prevCard()">◀ Prev</button>
+      <button class="fc-btn fc-btn-learning" onclick="markLearning()">🔄 Still Learning</button>
+      <button class="fc-btn fc-btn-know" onclick="markKnown()">✅ I Know It</button>
+      <button class="fc-btn fc-btn-nav" onclick="nextCard()">Next ▶</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center">
+      <button class="fc-btn fc-btn-shuffle" onclick="shuffleCards()">🔀 Shuffle</button>
+      <button class="fc-btn fc-btn-review" onclick="reviewDifficult()">📖 Review Difficult</button>
+      <button class="fc-btn fc-btn-reset" onclick="resetCards()">🔄 Restart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FILL THE BLANK PAGE ===== -->
+<div id="page-fillblank" class="page">
+  <div class="section-header">
+    <h2>📝 Fill the Blank</h2>
+    <p>Exam-style questions — test your knowledge!</p>
+  </div>
+  <div id="quizSetup" class="quiz-setup">
+    <h2>🎯 Choose Quiz Settings</h2>
+    <p>How many questions would you like to answer?</p>
+    <div class="quiz-options-grid">
+      <button class="quiz-opt" onclick="setQuizCount(10,this)">10 Questions</button>
+      <button class="quiz-opt selected" onclick="setQuizCount(15,this)">15 Questions</button>
+      <button class="quiz-opt" onclick="setQuizCount(20,this)">20 Questions</button>
+      <button class="quiz-opt" onclick="setQuizCount(0,this)">All Words</button>
+    </div>
+    <button class="quiz-start-btn" onclick="startQuiz()">🚀 Start Quiz</button>
+  </div>
+  <div id="quizArea" style="display:none">
+    <div class="quiz-progress">
+      <span class="counter" id="quizCounter">Q 1 / 15</span>
+      <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill" style="width:0%"></div></div>
+      <span class="score">Score: <b id="quizScore">0</b></span>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+    <div class="quiz-nav-btns">
+      <button class="quiz-nav-btn quiz-next-btn" id="quizNextBtn" onclick="nextQuestion()" style="display:none">Next ▶</button>
+    </div>
+  </div>
+  <div id="quizResults" class="quiz-results" style="display:none"></div>
+</div>
+
+<!-- ===== KEY TIPS PAGE ===== -->
+<div id="page-tips" class="page">
+  <div class="section-header">
+    <h2>💡 Key Tips for YDT Success</h2>
+    <p>Practical strategies to master B2–C1 vocabulary</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3>🧠 How to Memorize Vocabulary</h3>
+      <ul>
+        <li><b>Spaced repetition</b> — Review at increasing intervals: 1 day → 3 days → 7 days → 14 days.<span class="tip-tr">Aralıklı tekrar yapın: 1 gün → 3 gün → 7 gün → 14 gün arayla çalışın.</span></li>
+        <li><b>Study in sentences</b> — Never memorize a word alone. Learn it in context.<span class="tip-tr">Kelimeleri cümle içinde öğrenin, yalnız ezberlemeyin.</span></li>
+        <li><b>Learn word families</b> — "justify" → "justification" → "justified" → "unjustified".<span class="tip-tr">Kelime ailelerini öğrenin: fiil, isim, sıfat birlikte çalışın.</span></li>
+        <li><b>Learn collocations</b> — "strong evidence", "draw a conclusion", "pose a threat".<span class="tip-tr">Kelime gruplarını (collocations) öğrenin.</span></li>
+        <li><b>Review difficult words often</b> — Use the "Still Learning" feature to focus on weak spots.<span class="tip-tr">Zor kelimeleri daha sık tekrar edin.</span></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🃏 Flashcard Strategies</h3>
+      <ul>
+        <li><b>Type before you peek</b> — Always try to write the meaning first using the typing area.<span class="tip-tr">Önce yazmaya çalışın, sonra cevabı kontrol edin.</span></li>
+        <li><b>Make your own sentence</b> — After seeing the back, create a personal example.<span class="tip-tr">Kendi cümlenizi kurun.</span></li>
+        <li><b>Test both directions</b> — Practice English→Turkish AND Turkish→English.<span class="tip-tr">Her iki yönde de çalışın.</span></li>
+        <li><b>Focus on "Still Learning"</b> — Don't waste time on words you already know.<span class="tip-tr">Zaten bildiğiniz kelimelerde vakit kaybetmeyin.</span></li>
+        <li><b>Use shuffle mode</b> — Prevents memorizing card order instead of content.<span class="tip-tr">Sıralama ezberlemekten kaçının.</span></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>📝 Fill-in-the-Blank Tips</h3>
+      <ul>
+        <li><b>Read the whole sentence first</b> — Understand context before checking options.<span class="tip-tr">Önce tüm cümleyi okuyun.</span></li>
+        <li><b>Identify the logic</b> — Contrast, cause, result, addition, or time?<span class="tip-tr">Mantıksal ilişkiyi belirleyin.</span></li>
+        <li><b>Check part of speech</b> — Does the blank need a noun, verb, or adverb?<span class="tip-tr">Kelime türünü kontrol edin.</span></li>
+        <li><b>Eliminate wrong answers</b> — Even if unsure, crossing out helps.<span class="tip-tr">Yanlış seçenekleri eleyin.</span></li>
+        <li><b>Don't guess by familiarity</b> — Known words can be wrong answers too!<span class="tip-tr">Tanıdık kelime her zaman doğru cevap değildir.</span></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🎯 YDT Exam Strategies</h3>
+      <ul>
+        <li><b>Time management</b> — Max 60–90 seconds per question. Mark and return to hard ones.<span class="tip-tr">Soru başına 60-90 saniye.</span></li>
+        <li><b>Break long sentences</b> — Find subject, verb, and the blank's role.<span class="tip-tr">Uzun cümleleri parçalara bölün.</span></li>
+        <li><b>Context clues are king</b> — Words around the blank often reveal the answer.<span class="tip-tr">Bağlam ipuçları çok önemlidir.</span></li>
+        <li><b>Watch for connectors</b> — "However", "moreover", "consequently" are huge hints.<span class="tip-tr">Bağlayıcılara dikkat edin.</span></li>
+        <li><b>Beware distractors</b> — Grammatically correct ≠ logically correct.<span class="tip-tr">Dilbilgisel olarak doğru ≠ mantıksal olarak doğru.</span></li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>⚠️ Common Turkish Student Mistakes</h3>
+      <ul>
+        <li><b>Ignoring part of speech</b> — Don't pick a word just because it looks familiar.<span class="tip-tr">Kelime türünü kontrol etmeden seçmeyin.</span></li>
+        <li><b>Confusing formal/informal</b> — Academic English ≠ everyday speech.<span class="tip-tr">Akademik İngilizce ≠ günlük dil.</span></li>
+        <li><b>Skipping connectors</b> — "Nevertheless", "moreover" are the KEY to whole sentences.<span class="tip-tr">Geçiş kelimelerini atlamayın.</span></li>
+        <li><b>Word-by-word translation</b> — Turkish and English have different structures.<span class="tip-tr">Kelime kelime çeviri yapmayın.</span></li>
+        <li><b>Memorizing without examples</b> — You must recognize words in full sentences.<span class="tip-tr">Örnek olmadan ezberlemeyin.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">YDT Vocabulary Master ✨ — B2–C1 Academic English for Turkish Students 🎓</div>
+
+<script>
+// ======================================================================
+// VOCABULARY DATA — 120 words
+// ======================================================================
+const vocabularyData=[
+{word:"ambiguity",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"belirsizlik, anlam karışıklığı",definition:"the state of having more than one possible meaning",exampleEn:"The ambiguity in the instructions confused the candidates.",exampleTr:"Talimatlardaki belirsizlik adayların kafasını karıştırdı.",synonym:"uncertainty",tip:"Often appears in YDT reading questions about unclear meanings."},
+{word:"assumption",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"varsayım, kabul",definition:"something accepted as true without proof",exampleEn:"The assumption that all students learn the same way is misleading.",exampleTr:"Tüm öğrencilerin aynı şekilde öğrendiği varsayımı yanıltıcıdır.",synonym:"presumption",tip:"Often used to challenge an argument in academic texts."},
+{word:"bias",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"önyargı, tarafgirlik",definition:"unfair prejudice or favoritism",exampleEn:"The researcher acknowledged the potential bias in the survey design.",exampleTr:"Araştırmacı, anket tasarımındaki olası önyargıyı kabul etti.",synonym:"prejudice",tip:"Also appears as 'biased' (adj) in YDT texts."},
+{word:"coherent",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"tutarlı, anlamlı",definition:"logical and consistent; easy to follow",exampleEn:"The essay lacked a coherent structure, making it difficult to follow.",exampleTr:"Makale tutarlı bir yapıdan yoksundu.",synonym:"consistent",tip:"Used to describe arguments and writing quality."},
+{word:"consequence",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"sonuç, netice",definition:"a result or effect of an action",exampleEn:"The consequences of neglecting environmental policies are severe.",exampleTr:"Çevre politikalarını göz ardı etmenin sonuçları ciddidir.",synonym:"result",tip:"Often implies a negative outcome. 'As a consequence' = therefore."},
+{word:"criterion",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"kriter, ölçüt",definition:"a standard by which something is judged",exampleEn:"Academic performance is not the only criterion for university admission.",exampleTr:"Akademik performans, üniversite kabulü için tek kriter değildir.",synonym:"standard",tip:"Plural is 'criteria' — NOT 'criterions'. Common YDT trap!"},
+{word:"discrepancy",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"tutarsızlık, fark",definition:"a difference between things that should be the same",exampleEn:"There was a significant discrepancy between the reported and actual figures.",exampleTr:"Bildirilen ve gerçek rakamlar arasında önemli bir tutarsızlık vardı.",synonym:"inconsistency",tip:"Suggests something is wrong or suspicious."},
+{word:"empirical",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"deneysel, deneye dayalı",definition:"based on observation rather than theory",exampleEn:"The study relied on empirical evidence gathered over ten years.",exampleTr:"Çalışma on yıl boyunca toplanan deneysel kanıtlara dayanıyordu.",synonym:"experimental",tip:"'Empirical evidence' = observed/proven, not theoretical."},
+{word:"explicit",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"açık, net",definition:"stated clearly, leaving no room for doubt",exampleEn:"The guidelines provide explicit instructions on how to format the report.",exampleTr:"Kılavuzlar raporun nasıl biçimlendirileceği konusunda açık talimatlar vermektedir.",synonym:"clear",tip:"Opposite of 'implicit'. Frequently tested distinction."},
+{word:"facilitate",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"kolaylaştırmak",definition:"to make an action or process easier",exampleEn:"Technology can facilitate communication between distant teams.",exampleTr:"Teknoloji, uzaktaki ekipler arasındaki iletişimi kolaylaştırabilir.",synonym:"enable",tip:"'Facilitate' = make easier, NOT 'do something yourself'."},
+{word:"hypothesis",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"hipotez, tez",definition:"a proposed explanation to be tested",exampleEn:"The researchers formulated a hypothesis before designing the experiment.",exampleTr:"Araştırmacılar deneyi tasarlamadan önce bir hipotez formüle etti.",synonym:"theory",tip:"Plural is 'hypotheses'. Often tested or challenged in reading."},
+{word:"implicit",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"örtük, dolaylı",definition:"implied though not directly expressed",exampleEn:"There was an implicit criticism of the government's approach in her speech.",exampleTr:"Konuşmasında hükümetin yaklaşımına yönelik örtük bir eleştiri vardı.",synonym:"implied",tip:"Opposite of 'explicit'. YDT tests this distinction."},
+{word:"inhibit",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"engellemek, baskılamak",definition:"to hinder or prevent a process",exampleEn:"Excessive regulation can inhibit innovation in the technology sector.",exampleTr:"Aşırı düzenleme, teknoloji sektöründe yenilikçiliği engelleyebilir.",synonym:"restrain",tip:"Describes factors that prevent progress or growth."},
+{word:"integrate",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"bütünleştirmek",definition:"to combine into a whole",exampleEn:"Universities should integrate technology into traditional teaching methods.",exampleTr:"Üniversiteler teknolojiyi geleneksel yöntemlerle bütünleştirmelidir.",synonym:"combine",tip:"'Integration' (noun) is very common in education texts."},
+{word:"interpret",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"yorumlamak",definition:"to explain the meaning of something",exampleEn:"Different cultures may interpret the same gesture in different ways.",exampleTr:"Farklı kültürler aynı hareketi farklı şekillerde yorumlayabilir.",synonym:"construe",tip:"'Interpretation' (noun) appears in answer choices."},
+{word:"justify",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"haklı çıkarmak, gerekçelendirmek",definition:"to show or prove to be right",exampleEn:"It is difficult to justify the high cost given the limited results.",exampleTr:"Sınırlı sonuçlar karşısında projenin yüksek maliyetini haklı çıkarmak zordur.",synonym:"defend",tip:"'Justification' (noun). 'Hard to justify' is a common phrase."},
+{word:"nuanced",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"nüanslı, incelikli",definition:"having subtle differences or distinctions",exampleEn:"The topic requires a more nuanced understanding than a simple answer.",exampleTr:"Konu basit bir cevaptan daha nüanslı bir anlayış gerektirir.",synonym:"subtle",tip:"Shows sophisticated thinking in academic writing."},
+{word:"perceive",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"algılamak, görmek",definition:"to become aware of or regard in a particular way",exampleEn:"Students often perceive academic writing as more difficult than it is.",exampleTr:"Öğrenciler genellikle akademik yazmayı gerçekte olduğundan daha zor algılar.",synonym:"notice",tip:"'Perception' (noun) is common in psychology texts."},
+{word:"plausible",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"inandırıcı, makul",definition:"seeming reasonable or probable",exampleEn:"The theory sounded plausible, but it was not supported by the data.",exampleTr:"Teori inandırıcı görünüyordu ancak veriler tarafından desteklenmiyordu.",synonym:"credible",tip:"Not the same as 'possible'. 'Plausible' = seems reasonable."},
+{word:"priority",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"öncelik",definition:"something regarded as more important",exampleEn:"Environmental sustainability should be a priority for all governments.",exampleTr:"Çevresel sürdürülebilirlik tüm hükümetler için bir öncelik olmalıdır.",synonym:"precedence",tip:"Collocations: 'top priority', 'give priority to'."},
+{word:"rationale",category:"Advanced",level:"C1",partOfSpeech:"noun",turkishMeaning:"gerekçe, temel neden",definition:"a set of reasons for a course of action",exampleEn:"The committee explained the rationale behind the new admission policy.",exampleTr:"Komite, yeni kabul politikasının ardındaki gerekçeyi açıkladı.",synonym:"justification",tip:"'What is the rationale for X?' is a common question."},
+{word:"reinforce",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"pekiştirmek, güçlendirmek",definition:"to strengthen or support with evidence",exampleEn:"The findings reinforce the need for stricter academic integrity policies.",exampleTr:"Bulgular, daha sıkı akademik dürüstlük politikaları ihtiyacını pekiştirmektedir.",synonym:"strengthen",tip:"Describes how evidence supports an argument."},
+{word:"substantial",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"önemli, büyük",definition:"of considerable importance, size, or worth",exampleEn:"The research requires a substantial amount of time and resources.",exampleTr:"Araştırma önemli miktarda zaman ve kaynak gerektirmektedir.",synonym:"significant",tip:"Used with 'evidence', 'changes', 'improvement', 'cost'."},
+{word:"undermine",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"zayıflatmak, sarsmak",definition:"to weaken gradually or insidiously",exampleEn:"Spreading misinformation can undermine public trust in institutions.",exampleTr:"Yanıltıcı bilgi yaymak kamu güvenini zayıflatabilir.",synonym:"weaken",tip:"Implies gradual, subtle damage — NOT a sudden attack."},
+{word:"valid",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"geçerli, makul",definition:"logically sound and well-grounded",exampleEn:"The researcher presented a valid argument supported by extensive data.",exampleTr:"Araştırıcı kapsamlı verilerle desteklenen geçerli bir argüman sundu.",synonym:"sound",tip:"Opposite: 'invalid'. Describes arguments and claims."},
+{word:"reveal",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"ortaya koymak, ifşa etmek",definition:"to make previously unknown information known",exampleEn:"The study revealed significant differences between urban and rural education.",exampleTr:"Çalışma, kentsel ve kırsal eğitim arasında önemli farklılıklar ortaya koydu.",synonym:"disclose",tip:"Often used to introduce research findings."},
+{word:"transform",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"dönüştürmek, değiştirmek",definition:"to change completely in form or function",exampleEn:"Digital technology has transformed the way research is conducted.",exampleTr:"Dijital teknoloji araştırma yürütme biçimini tamamen dönüştürdü.",synonym:"convert",tip:"'Transformation' (noun) is very common in essays."},
+{word:"implement",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"uygulamak, hayata geçirmek",definition:"to put into effect or action",exampleEn:"The university plans to implement a new grading system next semester.",exampleTr:"Üniversite önümüzdeki dönem yeni bir notlandırma sistemi uygulamayı planlıyor.",synonym:"execute",tip:"Very common in policy and management texts."},
+{word:"distinguish",category:"Advanced",level:"C1",partOfSpeech:"verb",turkishMeaning:"ayrırt etmek, ayırt etmek",definition:"to recognize as different",exampleEn:"It is important to distinguish between correlation and causation.",exampleTr:"Nedensellik ile korelasyon arasında ayrım yapmak önemlidir.",synonym:"differentiate",tip:"'Distinguish between A and B' is the standard collocation."},
+{word:"comprehensive",category:"Advanced",level:"C1",partOfSpeech:"adjective",turkishMeaning:"kapsamlı, eksiksiz",definition:"complete and including everything necessary",exampleEn:"A comprehensive review of the literature was conducted before the study.",exampleTr:"Çalışma başlamadan önce literatürün kapsamlı bir incelemesi yapıldı.",synonym:"thorough",tip:"'Comprehensive review', 'comprehensive analysis'."},
+{word:"adapt",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"uyum sağlamak, uyarlamak",definition:"to adjust to fit new conditions",exampleEn:"Students must adapt to different learning environments as they progress.",exampleTr:"Öğrenciler ilerledikçe farklı öğrenme ortamlarına uyum sağlamak zorundadır.",synonym:"adjust",tip:"'Adapt to' — always use preposition 'to'."},
+{word:"analyze",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"analiz etmek, çözümlemek",definition:"to examine in detail to understand",exampleEn:"Researchers analyzed the data to identify patterns in student performance.",exampleTr:"Araştırmacılar öğrenci performansındaki kalıpları belirlemek için verileri analiz etti.",synonym:"examine",tip:"'Analysis' (noun), 'analytical' (adj). US: analyze, UK: analyse."},
+{word:"approach",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"noun / verb",turkishMeaning:"yaklaşım; yaklaşmak",definition:"a way of dealing with something",exampleEn:"The school adopted a new approach to teaching critical thinking.",exampleTr:"Okul eleştirel düşünme öğretiminde yeni bir yaklaşıma geçti.",synonym:"method",tip:"'A practical approach', 'an effective approach'."},
+{word:"assess",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"değerlendirmek, tespit etmek",definition:"to evaluate or estimate the quality of",exampleEn:"Teachers use various methods to assess students' understanding.",exampleTr:"Öğretmenler öğrencilerin anlama düzeyini değerlendirmek için çeşitli yöntemler kullanır.",synonym:"evaluate",tip:"'Assessment' (noun) is extremely common."},
+{word:"clarify",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"açıklığa kavuşturmak",definition:"to make clear and comprehensible",exampleEn:"Could you clarify your position on the proposed curriculum changes?",exampleTr:"Müfredat değişiklikleri konusundaki tutumunuzu açıklayabilir misiniz?",synonym:"explain",tip:"Used to request or provide additional explanation."},
+{word:"classify",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"sınıflandırmak",definition:"to arrange into categories",exampleEn:"Scientists classify organisms based on their genetic characteristics.",exampleTr:"Bilim insanları canlıları genetik özelliklerine göre sınıflandırır.",synonym:"categorize",tip:"'Classification' (noun) is common in scientific texts."},
+{word:"confirm",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"onaylamak, doğrulamak",definition:"to establish the truth of something",exampleEn:"The experiment confirmed the hypothesis proposed by the research team.",exampleTr:"Deney, araştırma ekibinin hipotezini doğruladı.",synonym:"verify",tip:"Often used with 'evidence', 'findings', 'results'."},
+{word:"consider",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"düşünmek, göz önünde bulundurmak",definition:"to think carefully about something",exampleEn:"The committee must consider all factors before making a recommendation.",exampleTr:"Komite tavsiyede bulunmadan önce tüm faktörleri göz önünde bulundurmalıdır.",synonym:"contemplate",tip:"'Considerable' (adj) = significant/large. Don't confuse!"},
+{word:"demonstrate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"göstermek, kanıtlamak",definition:"to clearly show the truth of something",exampleEn:"The results demonstrate a strong correlation between sleep and performance.",exampleTr:"Sonuçlar uyku ile performans arasında güçlü bir korelasyon göstermektedir.",synonym:"show",tip:"More formal than 'show' or 'prove'. Very common."},
+{word:"determine",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"belirlemek, tespit etmek",definition:"to ascertain or find out exactly",exampleEn:"Factors such as socioeconomic status can determine academic trajectory.",exampleTr:"Sosyoekonomik durum gibi faktörler akademik yolu belirleyebilir.",synonym:"establish",tip:"'Determine the cause/effect/factors'."},
+{word:"enhance",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"geliştirmek, artırmak",definition:"to improve the quality of something",exampleEn:"Reading regularly can significantly enhance vocabulary acquisition.",exampleTr:"Düzenli okuma kelime edinimini önemli ölçüde geliştirebilir.",synonym:"improve",tip:"'Enhance the quality/effectiveness/understanding'."},
+{word:"estimate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb / noun",turkishMeaning:"tahmin etmek; tahmin",definition:"to roughly calculate or judge",exampleEn:"Experts estimate that 30% of the population lacks access to clean water.",exampleTr:"Uzmanlar nüfusun yüzde 30'unun temiz suya erişimi olmadığını tahmin ediyor.",synonym:"approximate",tip:"As noun: 'a rough estimate', 'an accurate estimate'."},
+{word:"evaluate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"değerlendirmek, kıymetlendirmek",definition:"to form an idea of the value of",exampleEn:"The program was designed to evaluate the effectiveness of online learning.",exampleTr:"Program, çevrimiçi öğrenmenin etkililiğini değerlendirmek için tasarlanmıştı.",synonym:"assess",tip:"'Evaluation' (noun) is extremely common."},
+{word:"examine",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"incelemek, araştırmak",definition:"to inspect closely and thoroughly",exampleEn:"The report examines the relationship between poverty and achievement.",exampleTr:"Rapor yoksulluk ile başarı arasındaki ilişkiyi incelemektedir.",synonym:"inspect",tip:"Implies thorough, detailed investigation."},
+{word:"expand",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"genişletmek, genişlemek",definition:"to become or make larger",exampleEn:"The university plans to expand its research facilities.",exampleTr:"Üniversite araştırma tesislerini genişletmeyi planlıyor.",synonym:"extend",tip:"'Expansion' (noun) is common."},
+{word:"identify",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"tanımlamak, belirlemek",definition:"to establish what someone or something is",exampleEn:"The first step is to identify the root cause of the issue.",exampleTr:"İlk adım sorunun kök nedenini belirlemektir.",synonym:"recognize",tip:"Very common in academic and exam contexts."},
+{word:"illustrate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"örneklemek, açıklamak",definition:"to explain using examples",exampleEn:"The researcher used case studies to illustrate the impact of policy changes.",exampleTr:"Araştırmacı politika değişikliklerinin etkisini örneklerle açıkladı.",synonym:"demonstrate",tip:"'As illustrated by...' is a standard phrase."},
+{word:"imply",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"ima etmek",definition:"to suggest without being directly stated",exampleEn:"The author implies that economic growth does not always benefit the poor.",exampleTr:"Yazar, ekonomik büyümenin her zaman yoksullara fayda sağlamadığını ima eder.",synonym:"suggest",tip:"DON'T confuse with 'infer'. Imply = speaker gives hint."},
+{word:"indicate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"göstermek, belirtmek",definition:"to point out or show",exampleEn:"The data indicates a growing trend in renewable energy adoption.",exampleTr:"Veriler yenilenebilir enerji benimsenmesinde artan bir eğilimi göstermektedir.",synonym:"suggest",tip:"'Indication' (noun) is common."},
+{word:"involve",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"içermek,参与 etmek",definition:"to include as a necessary part",exampleEn:"The project will involve collaboration across multiple departments.",exampleTr:"Proje birden fazla departman arası işbirliğini içerecektir.",synonym:"include",tip:"'Involve + gerund' is the standard structure."},
+{word:"maintain",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"sürdürmek, korumak",definition:"to cause to continue; to keep in condition",exampleEn:"It is essential to maintain a balance between work and personal life.",exampleTr:"İş ve kişisel hayat arasında dengeyi sürdürmek önemlidir.",synonym:"sustain",tip:"Also means 'insist that...': 'He maintained that he was innocent.'"},
+{word:"measure",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb / noun",turkishMeaning:"ölçmek; önlem",definition:"to ascertain the size or amount of",exampleEn:"Standardized tests are used to measure student achievement.",exampleTr:"Standart testler öğrenci başarılarını ölçmek için kullanılır.",synonym:"assess",tip:"'Measurement' (noun) is common in academic contexts."},
+{word:"monitor",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"izlemek, gözetim altında tutmak",definition:"to observe and check progress over time",exampleEn:"Schools monitor student progress through regular assessments.",exampleTr:"Okullar düzenli değerlendirmelerle öğrenci ilerlemesini izler.",synonym:"track",tip:"'Monitoring' (noun) often refers to ongoing observation."},
+{word:"obtain",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"elde etmek, sağlamak",definition:"to get or acquire",exampleEn:"Students must obtain permission before conducting the research.",exampleTr:"Öğrenciler araştırmayı yürütmek için izin almalıdır.",synonym:"acquire",tip:"More formal than 'get'."},
+{word:"outline",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb / noun",turkishMeaning:"taslak çıkarmak; özet",definition:"to describe a summary or general plan",exampleEn:"The professor outlined the key concepts for the final exam.",exampleTr:"Profesör final sınavı için temel kavramların özetini çıkardı.",synonym:"summarize",tip:"As noun: 'a brief outline', 'an outline of the plan'."},
+{word:"participate",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"katılmak",definition:"to take part in an action or event",exampleEn:"All students are encouraged to participate in class discussions.",exampleTr:"Tüm öğrencilerin sınıf tartışmalarına katılmaları teşvik edilir.",synonym:"engage",tip:"'Participation' (noun). Always 'participate IN'."},
+{word:"predict",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"öngörmek, tahmin etmek",definition:"to say what will happen in the future",exampleEn:"It is difficult to predict the long-term effects of climate change.",exampleTr:"İklim değişikliğinin uzun vadeli etkilerini öngörmek zordur.",synonym:"forecast",tip:"'Prediction' (noun). 'Predictable' (adj)."},
+{word:"recognize",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"tanımak, kabul etmek",definition:"to identify from previous experience",exampleEn:"The committee recognized the need for reform in education.",exampleTr:"Komite eğitimde reform ihtiyacını kabul etti.",synonym:"acknowledge",tip:"'Recognition' (noun) is very common."},
+{word:"resolve",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"çözmek, karara bağlamak",definition:"to settle or find a solution",exampleEn:"The mediators helped both parties resolve their disagreements.",exampleTr:"Arabulucular her iki tarafın anlaşmazlıklarını çözmesine yardımcı oldu.",synonym:"settle",tip:"'Resolution' (noun) is very common."},
+{word:"specify",category:"Useful Vocabulary",level:"B2–C1",partOfSpeech:"verb",turkishMeaning:"belirtmek, netleştirmek",definition:"to identify clearly and definitely",exampleEn:"The guidelines specify that references must follow APA format.",exampleTr:"Kılavuzlar, kaynakların APA formatını takip etmesi gerektiğini belirtir.",synonym:"state",tip:"'Specific' (adj), 'specification' (noun), 'specifically' (adv)."},
+{word:"nevertheless",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"bununla birlikte, yine de",definition:"in spite of that; however",exampleEn:"The results were not conclusive; nevertheless, they provided insights.",exampleTr:"Sonuçlar kesin değildi; buna rağmen değerli görüşler sağladılar.",synonym:"however",tip:"CONTRAST. More formal than 'but'. Used at sentence start."},
+{word:"moreover",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"ayrıca, üstelik",definition:"in addition; besides",exampleEn:"The plan is cost-effective; moreover, it benefits the community.",exampleTr:"Plan maliyet-etkilidir; ayrıca tüm topluma fayda sağlar.",synonym:"furthermore",tip:"ADDITION. Adds another supporting point."},
+{word:"furthermore",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"dahası, ayrıca",definition:"in addition; moreover",exampleEn:"Furthermore, recent studies show a link between diet and concentration.",exampleTr:"Dahası, son çalışmalar beslenme ile konsantrasyon arasında bir bağlantı göstermiştir.",synonym:"moreover",tip:"ADDITION. Very common in academic essays."},
+{word:"consequently",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"sonuç olarak, bu nedenle",definition:"as a result; therefore",exampleEn:"The experiment was poorly designed; consequently, results were unreliable.",exampleTr:"Deney kötü tasarlanmıştı; sonuç olarak güvenilmezdi.",synonym:"therefore",tip:"RESULT. Shows cause-effect. More formal than 'so'."},
+{word:"whereas",category:"Lifesavers",level:"B2–C1",partOfSpeech:"conjunction",turkishMeaning:"oysa, halbuki",definition:"in contrast with the fact that",exampleEn:"Male students preferred online learning, whereas females favored classroom instruction.",exampleTr:"Erkek öğrenciler çevrimiçi öğrenmeyi tercih ederken kadınlar sınıf içi eğitimi tercih etti.",synonym:"while",tip:"CONTRAST. Compares two contrasting facts."},
+{word:"despite",category:"Lifesavers",level:"B2–C1",partOfSpeech:"preposition",turkishMeaning:"rağmen",definition:"without being affected by; in spite of",exampleEn:"Despite the economic downturn, the university continued to expand.",exampleTr:"Ekonomik durgunluğa rağmen üniversite genişlemeye devam etti.",synonym:"in spite of",tip:"CONTRAST. Followed by NOUN/GERUND, not a clause."},
+{word:"nonetheless",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"buna rağmen, yine de",definition:"nevertheless; in spite of that",exampleEn:"The evidence was limited; nonetheless, the findings were significant.",exampleTr:"Kanıt sınırlıydı; buna rağmen bulgular önemliydi.",synonym:"nevertheless",tip:"CONTRAST. Synonymous with 'nevertheless'."},
+{word:"thus",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"böylece, dolayısıyla",definition:"as a result; in this way",exampleEn:"The team collected data, analyzed it, and thus arrived at conclusions.",exampleTr:"Ekip verileri topladı, analiz etti ve böylece sonuçlarına ulaştı.",synonym:"therefore",tip:"RESULT. Can also mean 'in this way'."},
+{word:"hence",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"dolayısıyla, bu yüzden",definition:"as a consequence; for this reason",exampleEn:"The sample size was too small; hence, conclusions cannot be generalized.",exampleTr:"Örneklem büyüklüğü çok küçüktü; dolayısıyla sonuçlar genelleştirilemez.",synonym:"therefore",tip:"RESULT. Very formal."},
+{word:"albeit",category:"Lifesavers",level:"B2–C1",partOfSpeech:"conjunction",turkishMeaning:"-olsa bile, her ne kadar",definition:"although; even though",exampleEn:"The results were promising, albeit limited in scope.",exampleTr:"Sonuçlar umut vericiydi, her ne kadar kapsamı sınırlıydı.",synonym:"although",tip:"CONCESSION. Very formal. Connects a limiting clause."},
+{word:"notwithstanding",category:"Lifesavers",level:"B2–C1",partOfSpeech:"preposition",turkishMeaning:"rağmen, -e bakılmaksızın",definition:"in spite of; despite",exampleEn:"Notwithstanding the challenges, the project was completed on schedule.",exampleTr:"Zorluklara rağmen proje zamanında tamamlandı.",synonym:"despite",tip:"Very formal CONTRAST. Common in legal and academic texts."},
+{word:"accordingly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"buna uygun şekilde",definition:"in an appropriate way; therefore",exampleEn:"The policy was ineffective; accordingly, it was revised.",exampleTr:"Politika etkisizdi; buna uygun şekilde revize edildi.",synonym:"therefore",tip:"RESULT. Action taken in response to a stated fact."},
+{word:"alternatively",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"alternatif olarak, ya da",definition:"as another option; instead",exampleEn:"Students can take the exam online; alternatively, they may sit for a written test.",exampleTr:"Öğrenciler sınavı çevrimiçi alabilir; alternatif olarak yazılı sınava girebilirler.",synonym:"instead",tip:"CHOICE. Presents an alternative option."},
+{word:"similarly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"benzer şekilde",definition:"in a similar way; likewise",exampleEn:"Similarly, research in medicine shows that early intervention is crucial.",exampleTr:"Benzer şekilde, tıp alanında yapılan araştırmalar erken müdahalenin hayati olduğunu göstermiştir.",synonym:"likewise",tip:"COMPARISON. Shows two things are alike."},
+{word:"conversely",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"tersine, aksine",definition:"introducing an opposite statement",exampleEn:"Rural students face fewer distractions; conversely, urban students have more resources.",exampleTr:"Kırsal bölgelerdeki öğrenciler daha az dikkat dağıtıcıyla karşılaşır; aksine kentsel bölgelerin daha fazla kaynağı vardır.",synonym:"on the other hand",tip:"CONTRAST. Shows the opposite perspective."},
+{word:"subsequently",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"ardından, sonrasında",definition:"after a particular event; afterwards",exampleEn:"The policy was introduced in 2015; subsequently, literacy rates improved.",exampleTr:"Politika 2015'te uygulamaya konuldu; ardından okuryazarlık oranları arttı.",synonym:"afterwards",tip:"TIME/SEQUENCE. Shows one thing happened after another."},
+{word:"simultaneously",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"aynı anda",definition:"at the same time",exampleEn:"The system processes multiple requests simultaneously.",exampleTr:"Sistem birden fazla isteği aynı anda işler.",synonym:"at the same time",tip:"TIME. Describes parallel processes."},
+{word:"ultimately",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"eninde sonunda, nihayetinde",definition:"in the end; fundamentally",exampleEn:"Ultimately, the success of the program depends on student engagement.",exampleTr:"Eninde sonunda programın başarısı öğrenci katılımına bağlıdır.",synonym:"in the end",tip:"EMPHASIS/RESULT. States the most important conclusion."},
+{word:"notably",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"özellikle, dikkat çekici biçimde",definition:"especially; particularly",exampleEn:"Several countries improved; notably, Turkey made significant progress.",exampleTr:"Birçok ülke sıralamasını yükseltti; özellikle Türkiye önemli ilerleme kaydetti.",synonym:"particularly",tip:"EMPHASIS. Highlights a specific example."},
+{word:"arguably",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"tartışmalı olarak",definition:"it could reasonably be argued",exampleEn:"This is arguably the most important study on the topic.",exampleTr:"Bu tartışmalı olarak konuyla ilgili en önemli araştırmadır.",synonym:"plausibly",tip:"EMPHASIS. Shows a defensible but debatable claim."},
+{word:"presumably",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"muhtemelen, herhalde",definition:"based on available evidence, it seems",exampleEn:"The new policy will presumably reduce administrative costs.",exampleTr:"Yeni politika muhtemelen idari maliyetleri azaltacaktır.",synonym:"probably",tip:"HEDGE. Not as certain as 'certainly'."},
+{word:"admittedly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"kabul edilmeli ki",definition:"used to acknowledge a limitation",exampleEn:"Admittedly, the sample size was small, but results are still noteworthy.",exampleTr:"Kabul edilmeli ki örneklem küçüktü, ancak sonuçlar yine de dikkate değer.",synonym:"granted",tip:"CONCESSION. Admits a limitation before a counter-point."},
+{word:"apparently",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"görünüşe göre, belli ki",definition:"as far as one can tell; it seems",exampleEn:"Apparently, the university has decided to waive the entrance exam.",exampleTr:"Görünüşe göre üniversite giriş sınavını kaldırmaya karar vermiş.",synonym:"evidently",tip:"EVIDENCE. Based on available information, not certain."},
+{word:"evidently",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"apaçık, belli ki",definition:"plainly or obviously",exampleEn:"Evidently, the new method has had a positive effect on motivation.",exampleTr:"Apaçık, yeni yöntemin motivasyon üzerinde olumlu bir etkisi olmuştur.",synonym:"clearly",tip:"EVIDENCE. Stronger than 'apparently'."},
+{word:"seemingly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"görünüşte",definition:"according to appearances",exampleEn:"The seemingly simple problem turned out to require years of research.",exampleTr:"Görünüşte basit olan sorun yıllarca araştırma gerektirdi.",synonym:"apparently",tip:"HEDGE. Appears true but may not be."},
+{word:"undoubtedly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"kuşkusuz, tartışmasız",definition:"without doubt; certainly",exampleEn:"Technology has undoubtedly transformed higher education.",exampleTr:"Teknoloji tartışmasız yükseköğretim manzarasını dönüştürmüştür.",synonym:"certainly",tip:"EMPHASIS. Shows strong certainty."},
+{word:"reportedly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"bildirildiğine göre",definition:"according to reports",exampleEn:"The company is reportedly planning to expand into Asia.",exampleTr:"Şirketin Asya'ya genişlemeyi planladığı bildiriliyor.",synonym:"allegedly",tip:"HEDGE. Attributes a claim to a source."},
+{word:"likewise",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"aynı şekilde, ayrıca",definition:"in the same way; also",exampleEn:"The professor emphasized critical thinking; likewise, the curriculum prioritizes it.",exampleTr:"Profesör eleştirel düşünmeyi vurguladı; aynı şekilde müfredat onu önceliklendiriyor.",synonym:"similarly",tip:"COMPARISON/ADDITION."},
+{word:"ostensibly",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adverb",turkishMeaning:"görünüşe göre, iddiaya göre",definition:"apparently but not necessarily actually",exampleEn:"Ostensibly, the meeting was about budget cuts, but the real agenda was restructuring.",exampleTr:"Görünüşe göre toplantı bütçe kesintileri hakkındaydı, ancak gerçek gündem yeniden yapılandırma.",synonym:"apparently",tip:"HEDGE. Suggests gap between appearance and reality."},
+{word:"irrespective",category:"Lifesavers",level:"B2–C1",partOfSpeech:"adjective",turkishMeaning:"-den bağımsız",definition:"regardless of",exampleEn:"The policy applies to all, irrespective of department or position.",exampleTr:"Politika departmanı veya pozisyonu ne olursa olsun herkese uygulanır.",synonym:"regardless",tip:"'Irrespective of' = 'regardless of'. Policy/legal texts."},
+{word:"access",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"erişim; erişmek",definition:"the right or opportunity to reach something",exampleEn:"Access to quality education remains a fundamental challenge.",exampleTr:"Kaliteli eğitime erişim temel bir zorluk olmaya devam etmektedir.",synonym:"entry",tip:"'Have access to', 'gain access to', 'provide access to'."},
+{word:"accurate",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"adjective",turkishMeaning:"doğru, kesin",definition:"correct in all details; exact",exampleEn:"Accurate data collection is essential for valid conclusions.",exampleTr:"Doğru veri toplama geçerli sonuçlar için gereklidir.",synonym:"precise",tip:"'Accuracy' (noun). Opposite: 'inaccurate'."},
+{word:"attain",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"elde etmek, ulaşmak",definition:"to achieve after effort",exampleEn:"Students who set realistic goals are more likely to attain success.",exampleTr:"Gerçekçi hedefler koyan öğrenciler başarıya ulaşmada daha muhtemeldir.",synonym:"achieve",tip:"More formal than 'achieve'. 'Attain a goal/level'."},
+{word:"attitude",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"tavır, tutum",definition:"a settled way of thinking about something",exampleEn:"A positive attitude toward learning can improve academic outcomes.",exampleTr:"Öğrenmeye yönelik olumlu bir tavır akademik sonuçları iyileştirebilir.",synonym:"approach",tip:"'Positive/negative attitude', 'attitude toward/towards'."},
+{word:"capacity",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"kapasite, yetenek",definition:"the maximum amount; ability",exampleEn:"The human brain has extraordinary capacity for learning.",exampleTr:"İnsan beyni öğrenme konusunda olağanüstü bir kapasiteye sahiptir.",synonym:"ability",tip:"'Capacity for', 'capacity to', 'learning capacity'."},
+{word:"commit",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"adam olmak, taahhüt etmek",definition:"to pledge or dedicate oneself",exampleEn:"Students who commit to regular study tend to perform better.",exampleTr:"Düzenli çalışmaya adanan öğrenciler daha iyi performans gösterir.",synonym:"dedicate",tip:"'Commitment' (noun). 'Commit to + noun/gerund'."},
+{word:"context",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"bağlam, ortam",definition:"the background in which something occurs",exampleEn:"Understanding the historical context is crucial for interpretation.",exampleTr:"Tarihsel bağlamı anlamak yorumlama için hayati önem taşır.",synonym:"setting",tip:"'In the context of', 'out of context'. Extremely common."},
+{word:"contribute",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"katkıda bulunmak",definition:"to give to help achieve something",exampleEn:"Regular reading contributes significantly to vocabulary development.",exampleTr:"Düzenli okuma kelime gelişimine önemli ölçüde katkıda bulunur.",synonym:"add",tip:"'Contribution' (noun). Always 'contribute TO'."},
+{word:"crucial",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"adjective",turkishMeaning:"hayati, kritik",definition:"of great importance; critical",exampleEn:"Time management is crucial for exam success.",exampleTr:"Zaman yönetimi sınav başarısı için hayati önem taşır.",synonym:"critical",tip:"Stronger than 'important'. 'Crucial for/to'."},
+{word:"data",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"veri, bilgi",definition:"facts and statistics for analysis",exampleEn:"The research is based on data from over 5,000 participants.",exampleTr:"Araştırma 5.000'den fazla katılımcıdan toplanan verilere dayanmaktadır.",synonym:"information",tip:"Treated as singular or plural. Common in science."},
+{word:"debate",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"tartışma; tartışmak",definition:"a formal discussion on a topic",exampleEn:"There is an ongoing debate about standardized testing.",exampleTr:"Standart testler hakkında süregelen bir tartışma bulunmaktadır.",synonym:"discussion",tip:"'A heated debate', 'the debate over/on/about'."},
+{word:"define",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"tanımlamak, açıklamak",definition:"to state the meaning of something",exampleEn:"It is important to clearly define key terms in academic papers.",exampleTr:"Akademik makalelerde temel terimleri açıkça tanımlamak önemlidir.",synonym:"describe",tip:"'Definition' (noun). 'Define X as Y'."},
+{word:"derive",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"türetmek, kaynaklanmak",definition:"to obtain from a source; to originate from",exampleEn:"Many English words derive from Latin and Greek roots.",exampleTr:"Birçok İngilizce kelime Latince ve Yunanca kökenlerden türemiştir.",synonym:"originate",tip:"'Derive from' = come from."},
+{word:"emphasize",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"verb",turkishMeaning:"vurgulamak",definition:"to give special importance to",exampleEn:"The report emphasizes the need for education reform.",exampleTr:"Rapor eğitim reformu ihtiyacını vurgulamaktadır.",synonym:"stress",tip:"'Emphasis' (noun). 'Place emphasis on'."},
+{word:"environment",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"çevre, ortam",definition:"the surroundings or conditions",exampleEn:"A supportive learning environment is essential for development.",exampleTr:"Destekleyici bir öğrenme ortamı gelişim için gereklidir.",synonym:"surroundings",tip:"Physical, social, learning environment."},
+{word:"evidence",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"kanıt, delil",definition:"facts indicating a belief or proposition",exampleEn:"There is growing evidence that bilingual education enhances cognition.",exampleTr:"Çift dilli eğitimin bilişsel yetenekleri geliştirdiğine dair artan kanıtlar bulunmaktadır.",synonym:"proof",tip:"Extremely common. 'Evidence suggests/shows/indicates'."},
+{word:"factor",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"faktör, etken",definition:"a circumstance contributing to a result",exampleEn:"Socioeconomic background is a significant factor in achievement.",exampleTr:"Sosyoekonomik geçmiş başarıda önemli bir faktördür.",synonym:"element",tip:"'A key/crucial factor', 'contributing factor'."},
+{word:"feature",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"özellik; özelliği olmak",definition:"a distinctive attribute",exampleEn:"Critical thinking is a key feature of the new curriculum.",exampleTr:"Eleştirel düşünme yeni müfredatın temel bir özelliğidir.",synonym:"characteristic",tip:"'A distinctive/key feature'."},
+{word:"function",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"işlev; işlev görmek",definition:"the purpose or role of something",exampleEn:"The function of a thesis statement is to present the main argument.",exampleTr:"Tez ifadesinin işlevi temel argümanı sunmaktır.",synonym:"role",tip:"'The function of X is to...', 'function as'."},
+{word:"impact",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"etki; etkilemek",definition:"a strong effect or influence",exampleEn:"Social media has had a profound impact on communication.",exampleTr:"Sosyal medya iletişim biçiminde derin bir etkiye sahip olmuştur.",synonym:"effect",tip:"'Have an impact on/upon'. Very common."},
+{word:"issue",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"konu, mesele",definition:"an important topic for debate",exampleEn:"Climate change is one of the most pressing issues of our time.",exampleTr:"İklim değişikliği çağımızın en acil konularından biridir.",synonym:"matter",tip:"'A key issue', 'the issue of', 'address an issue'."},
+{word:"label",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / verb",turkishMeaning:"etiket; etiketlemek",definition:"a descriptive word; to assign a category",exampleEn:"Students should not be labeled by their test scores alone.",exampleTr:"Öğrenciler yalnızca test puanlarıyla etiketlenmemelidir.",synonym:"tag",tip:"Common in texts about categorization."},
+{word:"method",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"yöntem, usul",definition:"a particular form of procedure",exampleEn:"The researchers employed a mixed-method approach.",exampleTr:"Araştırmacılar karma yöntem yaklaşımı kullandılar.",synonym:"approach",tip:"'Research method', 'teaching method'."},
+{word:"norm",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"norm, standart",definition:"something usual, typical, or standard",exampleEn:"Working from home has become the new norm in many industries.",exampleTr:"Evden çalışmak birçok sektörde yeni bir norm haline gelmiştir.",synonym:"standard",tip:"'Social norms', 'cultural norms', 'deviate from the norm'."},
+{word:"pattern",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"kalıp, örüntü",definition:"a repeated or regular arrangement",exampleEn:"The study identified a clear pattern of improvement over time.",exampleTr:"Çalışma zaman içinde net bir iyileşme kalıbı tespit etti.",synonym:"trend",tip:"'A pattern of', 'identify a pattern', 'follow a pattern'."},
+{word:"potential",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun / adjective",turkishMeaning:"potansiyel; olası",definition:"having capacity to develop into something",exampleEn:"Every student has the potential to succeed with the right support.",exampleTr:"Doğru destekle her öğrencinin başarılı olma potansiyeli vardır.",synonym:"possibility",tip:"'Potential for', 'potential to', 'potential impact'."},
+{word:"principle",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"ilke, prensip",definition:"a fundamental truth serving as foundation",exampleEn:"The principle of equal opportunity should guide all policies.",exampleTr:"Eşit fırsat ilkesi tüm politikalara rehberlik etmelidir.",synonym:"fundamental",tip:"Don't confuse with 'principal' (main / head of school)."},
+{word:"procedure",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"noun",turkishMeaning:"prosedür, usul",definition:"an established way of doing something",exampleEn:"Students must follow the established procedure when submitting papers.",exampleTr:"Öğrenciler makaleleri sunarken belirlenmiş prosedürü izlemelidir.",synonym:"process",tip:"'Standard procedure', 'follow a procedure'."},
+{word:"relevant",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"adjective",turkishMeaning:"ilgili, alakalı",definition:"closely connected to the matter at hand",exampleEn:"The candidate should provide relevant experience for the position.",exampleTr:"Aday pozisyon için ilgili deneyim sunmalıdır.",synonym:"applicable",tip:"'Relevance' (noun). Opposite: 'irrelevant'."},
+{word:"significant",category:"Everybody Should Know for YDT",level:"B2",partOfSpeech:"adjective",turkishMeaning:"önemli, anlamlı",definition:"sufficiently great or important",exampleEn:"The study found a significant correlation between exercise and health.",exampleTr:"Çalışma egzersiz ile sağlık arasında önemli bir korelasyon buldu.",synonym:"important",tip:"'Statistically significant'. More formal than 'important'."}
+];
+
+// ======================================================================
+// FILL-IN-THE-BLANK QUESTIONS — 120+ covering all words
+// ======================================================================
+const fillBlankQuestions=[
+// ADVANCED
+{sentence:"The ________ in the professor's argument made it difficult to determine his actual position.",options:["ambiguity","consequence","rationale","capacity"],correctAnswer:"ambiguity",explanation:"'Ambiguity' means being unclear or open to multiple interpretations.",turkishTranslation:"Profesörün argümanındaki belirsizlik gerçek tutumunu belirlemeyi zorlaştırıyordu."},
+{sentence:"The researchers challenged the initial ________ that technology always improves learning.",options:["criterion","assumption","hypothesis","discrepancy"],correctAnswer:"assumption",explanation:"An 'assumption' is something accepted as true without proof.",turkishTranslation:"Araştırmacılar teknolojinin her zaman öğrenmeyi iyileştirdiği varsayımını sorguladı."},
+{sentence:"The media coverage showed clear ________ toward the incumbent party.",options:["implicit","coherent","bias","nuance"],correctAnswer:"bias",explanation:"'Bias' means unfair prejudice or favoritism.",turkishTranslation:"Medya kapsamı iktidar partisine yönelik açık bir önyargı gösteriyordu."},
+{sentence:"Despite editing, the essay still lacked a ________ structure.",options:["valid","plausible","substantial","coherent"],correctAnswer:"coherent",explanation:"'Coherent' means logically consistent and easy to follow.",turkishTranslation:"Düzenlemel rağmen makale hâlâ tutarlı bir yapıdan yoksundu."},
+{sentence:"Climate scientists warn that the ________ of continued emissions could be irreversible.",options:["consequence","rationale","criterion","assumption"],correctAnswer:"consequence",explanation:"'Consequence' means a result or effect.",turkishTranslation:"İklim bilim insanları sürekli emisyonların sonuçlarının geri dönüşümsüz olabileceği konusunda uyarıyor."},
+{sentence:"Academic performance alone should not be the sole ________ for determining a student's worth.",options:["criterion","discrepancy","feature","principle"],correctAnswer:"criterion",explanation:"A 'criterion' is a standard for judging.",turkishTranslation:"Akademik performans tek başına bir öğrencinin değerini belirlemek için tek kriter olmamalıdır."},
+{sentence:"There was a disturbing ________ between reported numbers and actual financial records.",options:["capacity","discrepancy","feature","norm"],correctAnswer:"discrepancy",explanation:"A 'discrepancy' is an inconsistency between things that should match.",turkishTranslation:"Bildirilen rakamlar ile gerçek finansal kayıtlar arasında rahatsız edici bir tutarsızlık vardı."},
+{sentence:"The study relied on ________ evidence gathered through years of observation.",options:["implicit","empirical","plausible","explicit"],correctAnswer:"empirical",explanation:"'Empirical' means based on observation, not theory.",turkishTranslation:"Çalışma teorik modeller yerine yıllarca süren gözlemlerle toplanan deneysel kanıtlara dayanıyordu."},
+{sentence:"The contract terms were ________ stated, leaving no room for misinterpretation.",options:["implicit","nuanced","valid","explicit"],correctAnswer:"explicit",explanation:"'Explicit' means stated clearly and in detail.",turkishTranslation:"Sözleşme koşulları açıkça belirtilmişti."},
+{sentence:"The new software is designed to ________ communication between departments.",options:["inhibit","undermine","facilitate","transform"],correctAnswer:"facilitate",explanation:"'Facilitate' means to make easier.",turkishTranslation:"Yeni yazılım departmanlar arasındaki iletişimi kolaylaştırmak için tasarlanmıştır."},
+{sentence:"The team formulated a testable ________ before conducting the experiment.",options:["criterion","hypothesis","rationale","bias"],correctAnswer:"hypothesis",explanation:"A 'hypothesis' is a proposed explanation to be tested.",turkishTranslation:"Ekip deneyi yürütmeden önce test edilebilir bir hipotez formüle etti."},
+{sentence:"The critic's praise was ________ rather than stated directly.",options:["implicit","explicit","substantial","valid"],correctAnswer:"implicit",explanation:"'Implicit' means implied but not directly expressed.",turkishTranslation:"Eleştirmenin övgüsü doğrudan değil dolaylıydı."},
+{sentence:"High levels of bureaucracy can ________ creativity in any organization.",options:["facilitate","reinforce","implement","inhibit"],correctAnswer:"inhibit",explanation:"'Inhibit' means to hinder or restrain.",turkishTranslation:"Yüksek bürokrasi herhangi bir kuruluşta yaratıcılığı baskılayabilir."},
+{sentence:"The university aims to ________ technology with traditional teaching methods.",options:["undermine","inhibit","integrate","imply"],correctAnswer:"integrate",explanation:"'Integrate' means to combine into a whole.",turkishTranslation:"Üniversite teknolojiyi geleneksel yöntemlerle bütünleştirmeyi hedefliyor."},
+{sentence:"Different readers may ________ the same poem in vastly different ways.",options:["justify","reveal","interpret","specify"],correctAnswer:"interpret",explanation:"'Interpret' means to explain the meaning.",turkishTranslation:"Farklı okuyucular aynı şiiri farklı şekillerde yorumlayabilirler."},
+{sentence:"It would be difficult to ________ spending millions on a stadium when schools lack basic facilities.",options:["implement","reveal","transform","justify"],correctAnswer:"justify",explanation:"'Justify' means to prove or show to be right.",turkishTranslation:"Temel tesislerden yoksun okullar varken milyonlarca harcamayı gerekçelendirmek zor."},
+{sentence:"The professor encouraged students to offer a more ________ analysis with multiple perspectives.",options:["coherent","nuanced","explicit","substantial"],correctAnswer:"nuanced",explanation:"'Nuanced' means having subtle distinctions.",turkishTranslation:"Profesör çoklu perspektifleri dikkate alan daha nüanslı bir analiz istedi."},
+{sentence:"Many people ________ economic growth as the only indicator of well-being.",options:["undermine","perceive","implement","facilitate"],correctAnswer:"perceive",explanation:"'Perceive' means to regard or understand in a particular way.",turkishTranslation:"Birçok kişi ekonomik büyümeyi tek refah göstergesi olarak algılar."},
+{sentence:"The explanation seemed ________ at first, but data revealed significant flaws.",options:["valid","plausible","coherent","explicit"],correctAnswer:"plausible",explanation:"'Plausible' means seeming reasonable or probable.",turkishTranslation:"Açıklama ilk bakışta inandırıcı görünüyordu ama veriler kusurları ortaya koydu."},
+{sentence:"Environmental sustainability must be treated as a ________ rather than an afterthought.",options:["norm","feature","priority","label"],correctAnswer:"priority",explanation:"A 'priority' is something regarded as more important.",turkishTranslation:"Çevresel sürdürülebilirlik bir sonradan düşünülen şey değil bir öncelik olmalıdır."},
+{sentence:"The board couldn't accept the proposal because the ________ for the budget increase was insufficient.",options:["feature","criterion","rationale","capacity"],correctAnswer:"rationale",explanation:"A 'rationale' is the set of reasons for an action.",turkishTranslation:"Kurul bütçe artışı için sunulan gerekçe yetersiz olduğu için teklifi kabul edemedi."},
+{sentence:"The new findings ________ the theory that early intervention has lasting effects.",options:["undermine","inhibit","reveal","reinforce"],correctAnswer:"reinforce",explanation:"'Reinforce' means to strengthen or support.",turkishTranslation:"Yeni bulgular erken müdahalenin kalıcı etkileri olduğu teorisini pekiştirmektedir."},
+{sentence:"The survey revealed a ________ gap between public opinion and government policy.",options:["substantial","valid","nuanced","plausible"],correctAnswer:"substantial",explanation:"'Substantial' means considerable in size or importance.",turkishTranslation:"Anket kamuoyu ile hükümet politikası arasında önemli bir uçurum ortaya koydu."},
+{sentence:"Constantly questioning authority can ________ public trust in institutions over time.",options:["facilitate","reinforce","enhance","undermine"],correctAnswer:"undermine",explanation:"'Undermine' means to weaken gradually.",turkishTranslation:"Sürekli otoriteyi sorgulamak kamu güvenini zamanla zayıflatabilir."},
+{sentence:"The methodology was not ________ because it failed to account for confounding variables.",options:["coherent","substantial","nuanced","valid"],correctAnswer:"valid",explanation:"'Valid' means logically sound.",turkishTranslation:"Yöntemushing_factor değişkenlerini hesaba katmadığı için geçerli değildi."},
+{sentence:"The latest research set out to ________ hidden links between sleep deprivation and cognitive decline.",options:["undermine","inhibit","reveal","facilitate"],correctAnswer:"reveal",explanation:"'Reveal' means to make previously unknown information known. The research aimed to uncover hidden connections.",turkishTranslation:"Son araştırma, uyku yoksunluğu ile bilişsel gerileme arasındaki gizli bağlantıları ortaya çıkarmayı hedefledi."},
+{sentence:"The internet continues to ________ how students access and consume academic information.",options:["implement","inhibit","reinforce","transform"],correctAnswer:"transform",explanation:"'Transform' means to change completely. The internet fundamentally changes how students learn.",turkishTranslation:"İnternet, öğrencilerin akademik bilgiye erişme ve bunu tüketme biçimini tamamen dönüştürmeye devam ediyor."},
+{sentence:"The government plans to ________ a series of education reforms.",options:["reveal","interpret","implement","perceive"],correctAnswer:"implement",explanation:"'Implement' means to put into effect.",turkishTranslation:"Hükümet eğitim reformlarını uygulamayı planlıyor."},
+{sentence:"It is essential to ________ between primary and secondary sources in research.",options:["justify","undermine","integrate","distinguish"],correctAnswer:"distinguish",explanation:"'Distinguish between' means to recognize the difference.",turkishTranslation:"Araştırmada birincil ve ikincil kaynaklar arasında ayrım yapmak önemlidir."},
+{sentence:"The university offered a ________ review of all its programs.",options:["nuanced","coherent","comprehensive","empirical"],correctAnswer:"comprehensive",explanation:"'Comprehensive' means complete and including everything.",turkishTranslation:"Üniversite tüm programlarının kapsamlı bir incelemesini yaptı."},
+
+// USEFUL VOCABULARY
+{sentence:"Universities must ________ their teaching methods to accommodate diverse students.",options:["classify","adapt","obtain","monitor"],correctAnswer:"adapt",explanation:"'Adapt' means to adjust to fit new conditions.",turkishTranslation:"Üniversiteler çeşitli öğrenci ihtiyaçlarına uyum sağlamak için yöntemlerini uyarlamalıdır."},
+{sentence:"The committee was asked to ________ the long-term effects of the new curriculum.",options:["specify","monitor","analyze","outline"],correctAnswer:"analyze",explanation:"'Analyze' means to examine in detail.",turkishTranslation:"Komiteye yeni müfredatın uzun vadeli etkilerini analiz etmesi istendi."},
+{sentence:"The research team adopted a ________ combining qualitative and quantitative methods.",options:["contribute","capacity","approach","factor"],correctAnswer:"approach",explanation:"An 'approach' is a way of dealing with something.",turkishTranslation:"Araştırma ekibi karma yöntemleri birleştiren bir yaklaşıma geçti."},
+{sentence:"Before implementing policy, the board wanted to ________ its impact on low-income families.",options:["recognize","resolve","adapt","assess"],correctAnswer:"assess",explanation:"'Assess' means to evaluate or estimate.",turkishTranslation:"Kurul politikayı uygulamadan önce düşük gelirli aileler üzerindeki etkisini değerlendirmek istedi."},
+{sentence:"Could you please ________ what you mean by 'significant improvement'?",options:["expand","clarify","monitor","participate"],correctAnswer:"clarify",explanation:"'Clarify' means to make clear.",turkishTranslation:"'Önemli iyileştirme' derken ne kasteddiğinizi açıklayabilir misiniz?"},
+{sentence:"The professor asked students to ________ historical figures into three groups.",options:["demonstrate","classify","enhance","resolve"],correctAnswer:"classify",explanation:"'Classify' means to arrange into categories.",turkishTranslation:"Profesör öğrencilerden tarihi şahsiyetleri üç gruba sınıflandırmalarını istedi."},
+{sentence:"The results ________ the hypothesis that exercise improves cognitive function.",options:["outline","confirm","predict","maintain"],correctAnswer:"confirm",explanation:"'Confirm' means to establish the truth of something.",turkishTranslation:"Sonuçlar egzersizin bilişsel işlevi iyileştirdiği hipotezini doğruladı."},
+{sentence:"When writing a thesis, one must ________ all relevant literature first.",options:["estimate","classify","consider","specify"],correctAnswer:"consider",explanation:"'Consider' means to think carefully about.",turkishTranslation:"Tez yazarken önce tüm ilgili literatürün göz önünde bulundurulması gerekir."},
+{sentence:"The findings ________ that early education has lasting effects on social skills.",options:["monitor","resolve","demonstrate","adapt"],correctAnswer:"demonstrate",explanation:"'Demonstrate' means to show with evidence.",turkishTranslation:"Bulgular erken eğitimin sosyal beceriler üzerinde kalıcı etkisi olduğunu göstermektedir."},
+{sentence:"Several factors ________ whether a student succeeds online.",options:["illustrate","expand","involve","determine"],correctAnswer:"determine",explanation:"'Determine' means to cause to occur or ascertain.",turkishTranslation:"Birkaç faktör öğrencinin çevrimiçinde başarılı olup olmayacağını belirler."},
+{sentence:"The new strategies are designed to ________ student engagement.",options:["classify","enhance","estimate","maintain"],correctAnswer:"enhance",explanation:"'Enhance' means to improve or intensify.",turkishTranslation:"Yeni stratejiler öğrenci katılımını geliştirmek için tasarlanmıştır."},
+{sentence:"Experts ________ that the project cost will exceed the initial budget.",options:["outline","predict","resolve","confirm"],correctAnswer:"predict",explanation:"'Predict' means to estimate what will happen.",turkishTranslation:"Uzmanlar projenin maliyetinin bütçeyi aşacağını tahmin ediyor."},
+{sentence:"The team conducted a thorough ________ of existing literature before designing the study.",options:["specify","demonstrate","evaluate","estimate"],correctAnswer:"evaluate",explanation:"'Evaluate' means to assess or estimate.",turkishTranslation:"Ekip çalışmasını tasarlamadan önce literatürün değerlendirmesini yaptı."},
+{sentence:"The professor asked students to ________ the causes of the Industrial Revolution.",options:["expand","classify","obtain","examine"],correctAnswer:"examine",explanation:"'Examine' means to inspect closely.",turkishTranslation:"Profesör öğrencilerden Sanayi Devrimi'nin nedenlerini incelemelerini istedi."},
+{sentence:"The school plans to ________ its summer program to include more STEM activities.",options:["classify","enhance","expand","predict"],correctAnswer:"expand",explanation:"'Expand' means to make larger or more extensive.",turkishTranslation:"Okul yaz programını daha fazla STEM etkinliği ekleyerek genişletmeyi planlıyor."},
+{sentence:"The first step in problem-solving is to ________ the root cause accurately.",options:["maintain","participate","estimate","identify"],correctAnswer:"identify",explanation:"'Identify' means to establish what something is.",turkishTranslation:"Sorun解決mede ilk adım kök nedenini doğru bir şekilde belirlemektir."},
+{sentence:"The professor used real-world examples to ________ the complex theory.",options:["adapt","obtain","expand","illustrate"],correctAnswer:"illustrate",explanation:"'Illustrate' means to explain using examples.",turkishTranslation:"Profesör karmaşık teoriyi açıklamak için örnekler kullandı."},
+{sentence:"The author does not ________ that the results are conclusive.",options:["maintain","identify","specify","imply"],correctAnswer:"imply",explanation:"'Imply' means to suggest without directly stating.",turkishTranslation:"Yazar sonuçların kesin olduğunu ima etmiyor."},
+{sentence:"The survey results ________ that workplace satisfaction has declined.",options:["predict","participate","confirm","indicate"],correctAnswer:"indicate",explanation:"'Indicate' means to show or suggest.",turkishTranslation:"Anket sonuçları işyeri memnuniyetinin azaldığını göstermektedir."},
+{sentence:"The new project will ________ collaboration between different departments.",options:["enhance","classify","illustrate","involve"],correctAnswer:"involve",explanation:"'Involve' means to include as a necessary part.",turkishTranslation:"Yeni proje farklı bölümler arasındaki işbirliğini içerecektir."},
+{sentence:"It is essential to ________ high academic standards throughout the university.",options:["estimate","maintain","expand","predict"],correctAnswer:"maintain",explanation:"'Maintain' means to keep in condition or sustain.",turkishTranslation:"Üniversite genelinde yüksek akademik standartları sürdürmek önemlidir."},
+{sentence:"Standardized tests ________ student performance but don't capture everything.",options:["monitor","enhance","obtain","confirm"],correctAnswer:"monitor",explanation:"'Monitor' means to observe and check.",turkishTranslation:"Standart testler öğrenci performansını izler ama her şeyi yakalayamaz."},
+{sentence:"Students must ________ permission from their supervisor before accessing databases.",options:["specify","enhance","outline","obtain"],correctAnswer:"obtain",explanation:"'Obtain' means to get or acquire.",turkishTranslation:"Öğrenciler veritabanlarına erişmeden önce danışmanlarından izin almalıdır."},
+{sentence:"The lecturer ________ the main exam topics during the first class.",options:["obtain","illustrate","determine","outline"],correctAnswer:"outline",explanation:"'Outline' means to describe a summary plan.",turkishTranslation:"Öğretim görevlisi sınav konularını ilk ders sırasında özetledi."},
+{sentence:"All employees are encouraged to ________ actively in workshops.",options:["enhance","obtain","specify","participate"],correctAnswer:"participate",explanation:"'Participate in' means to take part in.",turkishTranslation:"Tüm çalışanların atölyelere katılmaları teşvik edilmektedir."},
+{sentence:"It is virtually impossible to ________ the exact timing of a recession.",options:["outline","classify","maintain","predict"],correctAnswer:"predict",explanation:"'Predict' means to say what will happen.",turkishTranslation:"Ekonomik durgunluğun tam zamanlamasını neredeyse imkansızdır."},
+{sentence:"The interview process is designed to ________ a candidate's skills and experience.",options:["expand","illustrate","involve","recognize"],correctAnswer:"recognize",explanation:"'Recognize' means to identify or acknowledge.",turkishTranslation:"Mülakat süreci bir adayın becerilerini ve deneyimini tanımlamak için tasarlanmıştır."},
+{sentence:"The mediator was brought in to help ________ the dispute between teams.",options:["monitor","confirm","enhance","resolve"],correctAnswer:"resolve",explanation:"'Resolve' means to settle or find a solution.",turkishTranslation:"Arabulucu ekipler arasındaki anlaşmazlığı çözmeye yardımcı olmak için getirildi."},
+{sentence:"The report ________ that all references must follow APA format.",options:["predict","outline","indicate","specify"],correctAnswer:"specify",explanation:"'Specify' means to state clearly and definitely.",turkishTranslation:"Rapor tüm kaynakların APA formatını takip etmesi gerektiğini belirtmektedir."},
+
+// LIFESAVERS
+{sentence:"The data suggested a correlation; ________, the team decided to conduct a larger study.",options:["moreover","alternatively","nevertheless","consequently"],correctAnswer:"nevertheless",explanation:"'Nevertheless' shows contrast — despite the correlation, more work was needed.",turkishTranslation:"Veriler bir korelasyon öneriyordu; buna rağmen ekip daha büyük bir araştırma yapmaya karar verdi."},
+{sentence:"The research was groundbreaking; ________, it received significant funding.",options:["whereas","moreover","hence","despite"],correctAnswer:"moreover",explanation:"'Moreover' adds additional supporting information.",turkishTranslation:"Araştırma çığır açıcıydı; ayrıca önemli bir fon aldı."},
+{sentence:"The initial results were inconclusive; ________, the team expanded the sample size.",options:["similarly","nonetheless","thus","albeit"],correctAnswer:"thus",explanation:"'Thus' shows a result. Inconclusive results led to expanding the sample.",turkishTranslation:"İlk sonuçlar kesin değildi; bu nedenle ekip örneklemi genişletti."},
+{sentence:"Urban schools have more resources; ________, rural schools produce equally motivated students.",options:["consequently","alternatively","similarly","whereas"],correctAnswer:"whereas",explanation:"'Whereas' shows contrast between two facts.",turkishTranslation:"Kentsel okullar daha fazla kaynaklara sahiptir; oysa kırsal okullar aynı derecede motive öğrenciler yetiştirir."},
+{sentence:"The new policy was controversial; ________, it was implemented without public debate.",options:["nevertheless","thus","moreover","likewise"],correctAnswer:"nevertheless",explanation:"'Nevertheless' shows something happened despite a contrasting fact.",turkishTranslation:"Yeni politika tartışmalıydı; buna rağmen kamuoyu tartışması olmadan uygulandı."},
+{sentence:"______ the considerable progress, significant challenges remain in healthcare.",options:["Whereas","Albeit","Notwithstanding","Alternatively"],correctAnswer:"Notwithstanding",explanation:"'Notwithstanding' means 'in spite of' with a noun phrase.",turkishTranslation:"Kayda değer ilerlemeye rağmen kamu sağlığında önemli zorluklar devam etmektedir."},
+{sentence:"The experiment failed to replicate; ________, the findings were dismissed.",options:["furthermore","thus","conversely","albeit"],correctAnswer:"thus",explanation:"'Thus' indicates a result. Failure led to dismissal.",turkishTranslation:"Deney tekrarlanamadı; bu nedenle bulgular reddedildi."},
+{sentence:"The university invested in technology; ________, its students outperform national averages.",options:["albeit","hence","similarly","conversely"],correctAnswer:"hence",explanation:"'Hence' means 'for this reason'. Investment is the reason for better performance.",turkishTranslation:"Üniversite teknolojiye yatırım yaptı; dolayısıyla öğrencileri ulusal ortalamaların üzerine çıkıyor."},
+{sentence:"The literature review included recent studies; ________, it also incorporated older research.",options:["consequently","alternatively","albeit","moreover"],correctAnswer:"moreover",explanation:"'Moreover' adds additional information.",turkishTranslation:"Literatür incelemesi son çalışmaları da içeriyordu; ayrıca eski araştırmaları da dahil etti."},
+{sentence:"Both methods have strengths; ________, the choice depends on the research question.",options:["accordingly","similarly","furthermore","whereas"],correctAnswer:"similarly",explanation:"'Similarly' shows two things are alike in some way.",turkishTranslation:"Her iki yöntemin de güçlü yönleri vardır; aynı şekilde seçim araştırma sorusuna bağlıdır."},
+{sentence:"Some favor quantitative methods; ________, others argue qualitative approaches yield richer insights.",options:["furthermore","consequently","conversely","likewise"],correctAnswer:"conversely",explanation:"'Conversely' shows the opposite perspective.",turkishTranslation:"Bazıları nicel yöntemleri tercih eder; aksine diğerleri niteliksel yaklaşımların daha zengin olduğunu savunur."},
+{sentence:"The government raised education spending in 2018; ________, literacy rates improved.",options:["notwithstanding","alternatively","similarly","subsequently"],correctAnswer:"subsequently",explanation:"'Subsequently' means 'afterwards'.",turkishTranslation:"Hükümet 2018'de eğitim harcamalarını artırdı; ardından okuryazarlık oranları arttı."},
+{sentence:"The system processes thousands of requests ________ to ensure fast response times.",options:["subsequently","simultaneously","ultimately","accordingly"],correctAnswer:"simultaneously",explanation:"'Simultaneously' means at the same time.",turkishTranslation:"Sistem hızlı yanıt süreleri için binlerce isteği aynı anda işler."},
+{sentence:"The project faced setbacks; ________, it was completed on time and under budget.",options:["likewise","conversely","admittedly","ultimately"],correctAnswer:"ultimately",explanation:"'Ultimately' means 'in the end'.",turkishTranslation:"Proje aksiliklerle karşılaştı; eninde sonunda zamanında tamamlandı."},
+{sentence:"Several countries improved their rankings; ________, South Korea made the most progress.",options:["reportedly","ostensibly","notably","seemingly"],correctAnswer:"notably",explanation:"'Notably' means 'especially'. South Korea stands out.",turkishTranslation:"Birçok ülke sıralamasını yükseltti; özellikle Güney Kore en dramatik ilerlemeyi kaydetti."},
+{sentence:"This is ________ the most comprehensive study on bilingual education in the last decade.",options:["evidently","reportedly","arguably","ostensibly"],correctAnswer:"arguably",explanation:"'Arguably' means 'it could reasonably be argued'.",turkishTranslation:"Bu tartışmalı olarak son on yılın en kapsamlı çift dilli eğitim araştırmasıdır."},
+{sentence:"The new policy will ________ reduce fees, though the exact amount isn't confirmed.",options:["irrespective","evidently","admittedly","presumably"],correctAnswer:"presumably",explanation:"'Presumably' means 'based on what is likely'.",turkishTranslation:"Yeni politika muhtemelen ücretleri azaltacak, ancak kesin miktar onaylanmadı."},
+{sentence:"The sample size was small; ________, conclusions should be interpreted with caution.",options:["presumably","admittedly","seemingly","likewise"],correctAnswer:"admittedly",explanation:"'Admittedly' acknowledges a limitation.",turkishTranslation:"Örneklem küçüktü; kabul edilmeli ki sonuçlar dikkatle yorumlanmalıdır."},
+{sentence:"______ the university has decided to postpone the graduation ceremony.",options:["Undoubtedly","Reportedly","Apparently","Irrespective"],correctAnswer:"Apparently",explanation:"'Apparently' means 'it seems that' based on information.",turkishTranslation:"Görünüşe göre üniversite mezuniyet törenini ertelemeye karar vermiş."},
+{sentence:"The study ________ demonstrates that bilingual students outperform monolingual peers.",options:["apparently","evidently","reportedly","ostensibly"],correctAnswer:"evidently",explanation:"'Evidently' means 'plainly or obviously'.",turkishTranslation:"Çalışma iki dilli öğrencilerin tek dilli akranlarını apaçık geçtiğini göstermektedir."},
+{sentence:"The policy change ________ aims to improve transparency, but critics disagree.",options:["seemingly","notwithstanding","hence","likewise"],correctAnswer:"seemingly",explanation:"'Seemingly' means 'according to appearance'.",turkishTranslation:"Politika değişikliği görünüşte şeffaflığı artırmayı hedefliyor ama eleştirmenler katılıyor."},
+{sentence:"Education is ________ the most powerful tool for social mobility.",options:["conversely","undoubtedly","ostensibly","reportedly"],correctAnswer:"undoubtedly",explanation:"'Undoubtedly' means 'without doubt; certainly'.",turkishTranslation:"Eğitim sosyal hareketlilik için kuşkusuz en güçlü araçtır."},
+{sentence:"The company is ________ planning to open offices in three countries.",options:["likewise","ostensibly","irrespective","reportedly"],correctAnswer:"reportedly",explanation:"'Reportedly' means 'according to reports'.",turkishTranslation:"Şirketin üç ülkede ofis açmayı planladığı bildiriliyor."},
+{sentence:"The findings ________ apply to all age groups broadly.",options:["alike","likewise","similarly","irrespective"],correctAnswer:"similarly",explanation:"'Similarly' means 'in the same way'.",turkishTranslation:"Bulgular benzer şekilde tüm yaş gruplarına uygulanabilir."},
+{sentence:"The proposal was ________ presented as cost-saving, but its real purpose was restructuring.",options:["admittedly","similarly","ostensibly","presumably"],correctAnswer:"ostensibly",explanation:"'Ostensibly' means 'apparently but not actually'.",turkishTranslation:"Teklif görünüşte maliyet tasarrufu olarak sunuldu ama gerçek amacı yeniden yapılandırma."},
+{sentence:"The rule applies to every employee, ________ their department or rank.",options:["irrespective","conversely","notwithstanding","similarly"],correctAnswer:"irrespective",explanation:"'Irrespective of' means 'regardless of'.",turkishTranslation:"Kural departmanı veya rütbesi ne olursa olsun her çalışana uygulanır."},
+
+// EVERYBODY SHOULD KNOW
+{sentence:"In developing countries, ________ to quality education remains a pressing challenge.",options:["attitude","capacity","access","debate"],correctAnswer:"access",explanation:"'Access to' means the right or opportunity to obtain something.",turkishTranslation:"Gelişmekte olan ülkelerde kaliteli eğitime erişim acil bir zorluk olmaya devam ediyor."},
+{sentence:"The team collected ________ data to ensure reliable conclusions.",options:["relevant","accurate","significant","crucial"],correctAnswer:"accurate",explanation:"'Accurate' means correct in all details.",turkishTranslation:"Ekip güvenilir sonuçlar sağlamak için doğru veriler topladı."},
+{sentence:"With consistent effort, students can ________ their academic goals.",options:["commit","attain","label","derive"],correctAnswer:"attain",explanation:"'Attain' means to achieve after effort.",turkishTranslation:"Tutarlı çabayla öğrenciler akademik hedeflerine ulaşabilirler."},
+{sentence:"A positive ________ toward learning is more important than raw intelligence.",options:["factor","pattern","attitude","principle"],correctAnswer:"attitude",explanation:"'Attitude' means a settled way of thinking or feeling.",turkishTranslation:"Öğrenmeye yönelik olumlu bir tavır ham zekâdan daha önemlidir."},
+{sentence:"The brain has remarkable ________ for acquiring new languages.",options:["norm","capacity","function","label"],correctAnswer:"capacity",explanation:"'Capacity' means ability or potential.",turkishTranslation:"Beyin yeni diller öğrenme konusunda olağanüstü bir kapasiteye sahiptir."},
+{sentence:"Students who ________ to regular study habits achieve better grades.",options:["commit","define","maintain","predict"],correctAnswer:"commit",explanation:"'Commit to' means to pledge or dedicate oneself.",turkishTranslation:"Düzenli çalışma alışkanlıklarına adanan öğrenciler daha iyi not alır."},
+{sentence:"Understanding the historical ________ of a text is essential for interpretation.",options:["feature","context","method","pattern"],correctAnswer:"context",explanation:"'Context' means the background or circumstances.",turkishTranslation:"Bir metnin tarihsel bağlamını anlamak yorumlama için gereklidir."},
+{sentence:"Reading and diverse materials can ________ significantly to vocabulary development.",options:["label","define","function","contribute"],correctAnswer:"contribute",explanation:"'Contribute to' means to help achieve something.",turkishTranslation:"Okuma ve çeşitli materyaller kelime gelişimine önemli ölçüde katkıda bulunabilir."},
+{sentence:"Critical thinking is a ________ skill every university graduate should have.",options:["significant","potential","crucial","accurate"],correctAnswer:"crucial",explanation:"'Crucial' means of great importance.",turkishTranslation:"Eleştirel düşünme her mezunun sahip olması gereken hayati bir beceridir."},
+{sentence:"The researchers collected ________ from over 200 schools.",options:["context","attitude","data","capacity"],correctAnswer:"data",explanation:"'Data' means facts and statistics.",turkishTranslation:"Araştırmacılar 200'den fazla okuldan veri topladı."},
+{sentence:"There is an ongoing ________ about whether standardized tests truly measure ability.",options:["feature","method","procedure","debate"],correctAnswer:"debate",explanation:"'Debate' means a formal discussion.",turkishTranslation:"Standart testlerin gerçekten yeteneği ölçüp ölçmediği konusunda süregelen bir tartışma var."},
+{sentence:"In academic writing, it is important to clearly ________ all key terms.",options:["derive","commit","emphasize","define"],correctAnswer:"define",explanation:"'Define' means to state the meaning of something.",turkishTranslation:"Akademik yazıda temel terimleri açıkça tanımlamak önemlidir."},
+{sentence:"Many English words ________ from Latin roots.",options:["monitor","enhance","resolve","derive"],correctAnswer:"derive",explanation:"'Derive from' means to originate from.",turkishTranslation:"Birçok İngilizce kelime Latince kökenlerden türemiştir."},
+{sentence:"The report ________ the importance of early childhood education.",options:["outline","classify","evaluate","emphasize"],correctAnswer:"emphasize",explanation:"'Emphasize' means to give special importance to.",turkishTranslation:"Rapor erken çocukluk eğitiminin önemini vurgulamaktadır."},
+{sentence:"A supportive learning ________ is key to student achievement.",options:["environment","norm","label","feature"],correctAnswer:"environment",explanation:"'Environment' means the surroundings or conditions.",turkishTranslation:"Destekleyici bir öğrenme ortamı öğrenci başarısının anahtarıdır."},
+{sentence:"There is growing ________ that physical activity improves academic performance.",options:["method","procedure","pattern","evidence"],correctAnswer:"evidence",explanation:"'Evidence' means facts indicating a belief.",turkishTranslation:"Fiziksel aktivitenin akademik performansı iyileştirdiğine dair artan kanıtlar var."},
+{sentence:"Socioeconomic background is a key ________ in educational outcomes.",options:["label","function","factor","norm"],correctAnswer:"factor",explanation:"'Factor' means a circumstance contributing to a result.",turkishTranslation:"Sosyoekonomik geçmiş eğitim sonuçlarında önemli bir faktördür."},
+{sentence:"Critical thinking is a distinctive ________ of any well-designed curriculum.",options:["method","procedure","attitude","feature"],correctAnswer:"feature",explanation:"'Feature' means a distinctive attribute.",turkishTranslation:"Eleştirel düşünme iyi tasarlanmış her müfredatın ayırt edici bir özelliğidir."},
+{sentence:"The primary ________ of a library is to provide access to information.",options:["capacity","principle","label","function"],correctAnswer:"function",explanation:"'Function' means the purpose or role.",turkishTranslation:"Bir kütüphanenin temel işlevi bilgiye erişim sağlamaktır."},
+{sentence:"Social media has had a profound ________ on how young people communicate.",options:["context","pattern","capacity","impact"],correctAnswer:"impact",explanation:"'Impact' means a strong effect or influence.",turkishTranslation:"Sosyal medya gençlerin iletişim biçiminde derin bir etkiye sahip olmuştur."},
+{sentence:"Access to clean water is a ________ affecting health, education, and development.",options:["feature","label","issue","function"],correctAnswer:"issue",explanation:"'Issue' means an important topic or problem.",turkishTranslation:"Temiz suya erişim sağlık, eğitim ve kalkınmayı etkileyen önemli bir konudur."},
+{sentence:"It is unfair to ________ students based solely on test scores.",options:["define","emphasize","label","derive"],correctAnswer:"label",explanation:"'Label' means to assign a description or category.",turkishTranslation:"Öğrencileri yalnızca test puanlarına göre etiketlemek adil değildir."},
+{sentence:"The ________ of data collection varies depending on the research question.",options:["context","method","capacity","attitude"],correctAnswer:"method",explanation:"'Method' means a particular procedure.",turkishTranslation:"Veri toplama yöntemi araştırma sorusuna göre değişir."},
+{sentence:"Different cultures have different social ________ that influence behavior.",options:["methods","patterns","procedures","features"],correctAnswer:"patterns",explanation:"'Patterns' means regular arrangements or behaviors.",turkishTranslation:"Farklı kültürlerin davranışları etkileyen farklı sosyal kalıpları vardır."},
+{sentence:"Every student has the ________ to succeed with the right support.",options:["norm","debate","context","potential"],correctAnswer:"potential",explanation:"'Potential' means having capacity to develop.",turkishTranslation:"Doğru destekle her öğrencinin başarılı olma potansiyeli vardır."},
+{sentence:"The basic ________ of academic integrity requires original work.",options:["pattern","feature","label","principle"],correctAnswer:"principle",explanation:"A 'principle' is a fundamental truth or rule.",turkishTranslation:"Akademik dürüstlüğün temel ilkesi orijinal çalışma gerektirir."},
+{sentence:"Students must follow the standard ________ when submitting research papers.",options:["data","factor","method","procedure"],correctAnswer:"procedure",explanation:"A 'procedure' is an established way of doing something.",turkishTranslation:"Öğrenciler makaleleri sunarken standart prosedürü izlemelidir."},
+{sentence:"When evaluating sources, check whether the information is ________ to your topic.",options:["significant","accurate","relevant","crucial"],correctAnswer:"relevant",explanation:"'Relevant' means closely connected to the matter.",turkishTranslation:"Kaynakları değerlendirirken bilginin konuyla ilgili olup olmadığını kontrol edin."},
+{sentence:"The study found a ________ correlation between exercise and academic performance.",options:["pattern","norm","capacity","significant"],correctAnswer:"significant",explanation:"'Significant' means sufficiently great or important.",turkishTranslation:"Çalışma egzersiz ile akademik performans arasında önemli bir korelasyon buldu."},
+
+// EXTRA QUESTIONS for missing coverage
+{sentence:"The proposal had some merit, ________ its implementation would require more funding than planned.",options:["nevertheless","consequently","albeit","moreover"],correctAnswer:"albeit",explanation:"'Albeit' means 'although' and introduces a limiting clause.",turkishTranslation:"Önerinin bazı avantajları vardı, ancak uygulaması daha fazla finansman gerektiriyordu."},
+{sentence:"The university offers online courses; ________, students may also attend classes on campus.",options:["consequently","alternatively","nevertheless","notwithstanding"],correctAnswer:"alternatively",explanation:"'Alternatively' presents another option.",turkishTranslation:"Üniversite çevrimiçi dersler sunar; alternatif olarak öğrenciler kampüste de katılabilir."},
+{sentence:"The government implemented regulations; ________, industrial emissions dropped significantly.",options:["whereas","moreover","consequently","albeit"],correctAnswer:"consequently",explanation:"'Consequently' shows a result. Regulations led to decreased emissions.",turkishTranslation:"Hükümet düzenlemeler uyguladı; sonuç olarak endüstriyel emisyonlar önemli ölçüde düştü."},
+{sentence:"______ the professor's enthusiasm, several students remained skeptical.",options:["Consequently","Despite","Thus","Moreover"],correctAnswer:"Despite",explanation:"'Despite' shows contrast followed by a noun phrase.",turkishTranslation:"Profesörün coşkusuna rağmen birkaç öğrenci şüpheli kaldı."},
+{sentence:"Market analysts ________ that consumer spending will rise next quarter.",options:["resolve","classify","estimate","outline"],correctAnswer:"estimate",explanation:"'Estimate' means to roughly calculate or judge.",turkishTranslation:"Piyasa analistleri tüketici harcamalarının gelecek çeyrek artacağını tahmin ediyor."},
+{sentence:"The library provides digital resources; ________, many students still prefer physical books.",options:["hence","moreover","furthermore","consequently"],correctAnswer:"furthermore",explanation:"'Furthermore' adds additional information.",turkishTranslation:"Kütüphane dijital kaynaklar sağlar; ayrıca birçok öğrenci hâlâ fiziksel kitapları tercih eder."},
+{sentence:"Both methods have strengths; ________, the choice depends on the question.",options:["conversely","similarly","likewise","thus"],correctAnswer:"likewise",explanation:"'Likewise' means 'in the same way'.",turkishTranslation:"Her iki yöntemin güçlü yönleri vardır; aynı şekilde seçim soruya bağlıdır."},
+{sentence:"The impact of social media can be positive ________ negative, depending on usage.",options:["though","measure","merely","albeit"],correctAnswer:"though",explanation:"'Though' means although and connects contrasting clauses.",turkishTranslation:"Sosyal medyanın etkisi kullanıma bağlı olarak pozitif ya da negatif olabilir."},
+{sentence:"The committee used surveys to ________ the teaching method's effectiveness.",options:["predict","outline","measure","enhance"],correctAnswer:"measure",explanation:"'Measure' means to ascertain the size or degree of something.",turkishTranslation:"Komite öğretim yönteminin etkililiğini belirlemek için anketler kullandı."},
+{sentence:"Although results were promising, researchers were ________ cautious about conclusions.",options:["accordingly","admittedly","nonetheless","likewise"],correctAnswer:"nonetheless",explanation:"'Nonetheless' means 'in spite of that'.",turkishTranslation:"Sonuçlar umut verici olsa da araştırmacılar sonuçlar konusunda yine de temkinliydi."},
+{sentence:"Respecting social ________ is important in cross-cultural communication.",options:["feature","method","norm","context"],correctAnswer:"norm",explanation:"'Norm' means something usual or standard.",turkishTranslation:"Sosyal normlara saygı göstermek kültürlerarası iletişimde önemlidir."},
+{sentence:"The team detected a clear ________ in consumer behavior during holidays.",options:["feature","debate","pattern","method"],correctAnswer:"pattern",explanation:"'Pattern' means a regular arrangement or trend.",turkishTranslation:"Ekip tüketici davranışında tatil dönemlerinde net bir kalıp tespit etti."},
+{sentence:"New discoveries continue to ________ previously unknown facts about ancient civilizations.",options:["undermine","inhibit","reveal","reinforce"],correctAnswer:"reveal",explanation:"'Reveal' means to make previously unknown information known.",turkishTranslation:"Yeni keşifler antik medeniyetler hakkında daha önce bilinmeyen gerçeği ortaya çıkarmaya devam ediyor."},
+{sentence:"The committee found the proposal too expensive; ________, it was rejected by the board.",options:["nevertheless","moreover","accordingly","alternatively"],correctAnswer:"accordingly",explanation:"'Accordingly' means 'in a way that is appropriate'. The rejection followed from the high cost.",turkishTranslation:"Komite önerinin çok pahalı olduğunu buldu; buna uygun şekilde kurul tarafından reddedildi."}
+];
+
+// ======================================================================
+// APP STATE
+// ======================================================================
+let currentFilter='all',currentFCFilter='all';
+let fcDeck=[],fcIndex=0,fcKnown=0,fcLearning=0,fcFlipped=false,fcRevealed=false;
+let quizCount=15,quizQuestions=[],quizIndex=0,quizScore=0,quizAnswered=false,quizMistakes=[];
+
+// ======================================================================
+// NAVIGATION
+// ======================================================================
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='flashcards'&&!fcDeck.length)initFlashcards();
+}
+
+// ======================================================================
+// WORDS PAGE
+// ======================================================================
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('#wordFilters .filter-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');renderWords()}
+function filterWords(){renderWords()}
+function renderWords(){
+  const s=document.getElementById('wordSearch').value.toLowerCase().trim();
+  const cats=['Advanced','Useful Vocabulary','Lifesavers','Everybody Should Know for YDT'];
+  const catBadges={Advanced:'badge-advanced','Useful Vocabulary':'badge-useful',Lifesavers:'badge-lifesaver','Everybody Should Know for YDT':'badge-ydt'};
+  let html='';
+  cats.forEach(cat=>{
+    if(currentFilter!=='all'&&currentFilter!==cat)return;
+    const words=vocabularyData.filter(w=>w.category===cat);
+    const filtered=words.filter(w=>!s||w.word.toLowerCase().includes(s)||w.turkishMeaning.toLowerCase().includes(s));
+    if(!filtered.length)return;
+    html+=`<div class="category-section"><h3><span class="badge ${catBadges[cat]}">${cat}</span> <span class="badge ${filtered[0].level==='C1'?'badge-c1':'badge-b2'}">${filtered[0].level}</span> <span style="color:var(--text2);font-weight:600;font-size:.82rem">(${filtered.length})</span></h3><div class="word-grid">`;
+    filtered.forEach(w=>{
+      html+=`<div class="word-card"><div class="word-card-header"><div><div class="word-title">${w.word}</div><div class="pos">${w.partOfSpeech}</div></div><span class="badge ${w.level==='C1'?'badge-c1':'badge-b2'}">${w.level}</span></div><div class="turkish-meaning">${w.turkishMeaning}</div><div class="example"><div class="example-label">Example</div>${w.exampleEn}<div class="example-tr">${w.exampleTr}</div></div></div>`;
+    });
+    html+=`</div></div>`;
+  });
+  if(!html)html=`<div class="empty-state"><div class="empty-icon">🔍</div><p>No words found.</p></div>`;
+  document.getElementById('wordsContainer').innerHTML=html;
+}
+renderWords();
+
+// ======================================================================
+// FLASHCARDS PAGE
+// ======================================================================
+function setFCFilter(f,btn){currentFCFilter=f;document.querySelectorAll('#page-flashcards .filter-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');initFlashcards()}
+function initFlashcards(){
+  fcDeck=currentFCFilter==='all'?[...vocabularyData]:vocabularyData.filter(w=>w.category===currentFCFilter);
+  fcDeck=shuffleArray(fcDeck);fcIndex=0;fcKnown=0;fcLearning=0;fcFlipped=false;fcRevealed=false;
+  renderFlashcard();
+}
+function renderFlashcard(){
+  document.getElementById('flashcard').classList.remove('flipped');
+  fcFlipped=false;fcRevealed=false;
+  document.getElementById('fcActions').style.display='none';
+  document.getElementById('fcTypeArea').style.display='block';
+  document.getElementById('fcTypeInput').value='';
+  document.getElementById('fcTypeInput').focus();
+
+  if(!fcDeck.length){
+    document.getElementById('fcFront').innerHTML='<div class="fc-word">🎉</div><div class="fc-prompt">No words in this deck!</div>';
+    document.getElementById('fcBack').innerHTML='';updateFCStats();return;
+  }
+  const w=fcDeck[fcIndex];
+  const lb=w.level==='C1'?'badge-c1':'badge-b2';
+  const cb=w.category==='Advanced'?'badge-advanced':w.category==='Useful Vocabulary'?'badge-useful':w.category==='Lifesavers'?'badge-lifesaver':'badge-ydt';
+  const prompts=["🤔 What does this mean?","✍️ Can you remember the Turkish meaning?","📝 Can you use it in a sentence?","💡 How would you define this?","🎓 What's the academic meaning?"];
+
+  document.getElementById('fcFront').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:12px;z-index:1"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span></div><div class="fc-word">${w.word}</div><div class="fc-pos">${w.partOfSpeech}</div><div class="fc-prompt">${prompts[fcIndex%prompts.length]}</div>`;
+  document.getElementById('fcBack').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:8px"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span></div><div class="fc-turkish">${w.turkishMeaning}</div><div class="fc-def">${w.definition}</div><div class="fc-example"><b>Example:</b> ${w.exampleEn}</div><div class="fc-example-tr">${w.exampleTr}</div><div class="fc-synonym">🔑 Synonym: <b>${w.synonym}</b></div><div class="fc-tip">💡 ${w.tip}</div>`;
+  updateFCStats();
+}
+function revealCard(){
+  if(fcRevealed||!fcDeck.length)return;
+  fcRevealed=true;fcFlipped=true;
+  document.getElementById('flashcard').classList.add('flipped');
+  document.getElementById('fcTypeArea').style.display='none';
+  document.getElementById('fcActions').style.display='flex';
+}
+function updateFCStats(){
+  const t=fcDeck.length;
+  document.getElementById('fcCurrent').textContent=t?fcIndex+1:0;
+  document.getElementById('fcTotal').textContent=t;
+  document.getElementById('fcKnown').textContent=fcKnown;
+  document.getElementById('fcLearning').textContent=fcLearning;
+  document.getElementById('fcProgressBar').style.width=(t?((fcIndex+1)/t)*100:0)+'%';
+}
+function nextCard(){if(!fcDeck.length)return;fcIndex=(fcIndex+1)%fcDeck.length;renderFlashcard()}
+function prevCard(){if(!fcDeck.length)return;fcIndex=(fcIndex-1+fcDeck.length)%fcDeck.length;renderFlashcard()}
+function markKnown(){fcKnown++;nextCard()}
+function markLearning(){fcLearning++;nextCard()}
+function shuffleCards(){fcDeck=shuffleArray(fcDeck);fcIndex=0;renderFlashcard()}
+function reviewDifficult(){fcKnown=0;fcLearning=0;shuffleCards()}
+function resetCards(){initFlashcards()}
+function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b}
+
+// ======================================================================
+// FILL THE BLANK QUIZ
+// ======================================================================
+function setQuizCount(n,btn){quizCount=n;document.querySelectorAll('.quiz-options-grid .quiz-opt').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+function startQuiz(){
+  let pool=shuffleArray(fillBlankQuestions);
+  if(!quizCount)quizCount=pool.length;
+  quizQuestions=pool.slice(0,Math.min(quizCount,pool.length));
+  quizIndex=0;quizScore=0;quizMistakes=[];quizAnswered=false;
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('quizResults').style.display='none';
+  renderQuestion();
+}
+function renderQuestion(){
+  const q=quizQuestions[quizIndex];quizAnswered=false;
+  document.getElementById('quizNextBtn').style.display='none';
+  document.getElementById('quizCounter').textContent=`Q ${quizIndex+1} / ${quizQuestions.length}`;
+  document.getElementById('quizScore').textContent=quizScore;
+  document.getElementById('quizBarFill').style.width=((quizIndex/quizQuestions.length)*100)+'%';
+  const letters=['A','B','C','D'];
+  const sentence=q.sentence.replace('________','<span class="blank">________</span>');
+  let opts='';q.options.forEach((o,i)=>{opts+=`<div class="quiz-option" onclick="selectAnswer('${o}',this)" data-answer="${o}"><span class="opt-letter">${letters[i]}</span><span>${o}</span></div>`});
+  document.getElementById('quizCard').innerHTML=`<div class="quiz-question-text">${sentence}</div><div class="quiz-options">${opts}</div><div class="quiz-explanation" id="quizExplanation"></div>`;
+}
+function selectAnswer(ans,el){
+  if(quizAnswered)return;quizAnswered=true;
+  const q=quizQuestions[quizIndex],ok=ans===q.correctAnswer;
+  if(ok)quizScore++;
+  document.querySelectorAll('.quiz-option').forEach(o=>{o.classList.add('disabled');if(o.dataset.answer===q.correctAnswer)o.classList.add('correct');if(o.dataset.answer===ans&&!ok)o.classList.add('wrong')});
+  const blank=document.querySelector('.quiz-question-text .blank');
+  if(blank){blank.textContent=q.correctAnswer;blank.style.borderBottomColor=ok?'var(--mint)':'var(--coral)';blank.style.color=ok?'var(--mint)':'var(--coral)'}
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<div>${ok?'✅ <b>Correct!</b>':'❌ <b>Incorrect.</b> Correct: <b>'+q.correctAnswer+'</b>'}</div><div style="margin-top:8px">${q.explanation}</div><div class="exp-tr">🇹🇷 ${q.turkishTranslation}</div>`;
+  exp.classList.add('show');
+  if(!ok)quizMistakes.push(q);
+  document.getElementById('quizScore').textContent=quizScore;
+  const btn=document.getElementById('quizNextBtn');btn.style.display='inline-block';
+  btn.textContent=quizIndex<quizQuestions.length-1?'Next ▶':'See Results →';
+}
+function nextQuestion(){if(quizIndex<quizQuestions.length-1){quizIndex++;renderQuestion()}else showResults()}
+function showResults(){
+  document.getElementById('quizArea').style.display='none';
+  const pct=Math.round((quizScore/quizQuestions.length)*100);
+  const emoji=pct>=80?'🎉':pct>=60?'👍':pct>=40?'📚':'💪';
+  const label=pct>=80?'Excellent!':pct>=60?'Good Job!':pct>=40?'Keep Practicing!':'Don\'t Give Up!';
+  let mhtml='';
+  if(quizMistakes.length){
+    mhtml=`<div style="text-align:left;max-width:600px;margin:24px auto 0"><h3 style="margin-bottom:12px;font-weight:800">📝 Review Mistakes:</h3>`;
+    quizMistakes.forEach((q,i)=>{mhtml+=`<div style="background:var(--coral-light);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;font-size:.85rem;border:2px solid var(--border)"><div style="font-weight:800;color:var(--coral);margin-bottom:4px">${i+1}. Correct: ${q.correctAnswer}</div><div>${q.explanation}</div><div style="color:var(--text2);font-style:italic;margin-top:6px">🇹🇷 ${q.turkishTranslation}</div></div>`});
+    mhtml+=`</div>`;
+  }
+  document.getElementById('quizResults').innerHTML=`<div style="font-size:3rem">${emoji}</div><h2>Quiz Complete!</h2><div class="score-big ${pct>=80?'perfect':''}">${quizScore} / ${quizQuestions.length}</div><div class="score-pct">${pct}% — ${label}</div><div class="quiz-nav-btns" style="justify-content:center"><button class="quiz-nav-btn quiz-restart-btn" onclick="restartQuiz()">🔄 Restart Quiz</button>${quizMistakes.length?'<button class="quiz-nav-btn quiz-review-btn" onclick="reviewMistakes()">📝 Review Mistakes</button>':''}</div>${mhtml}`;
+  document.getElementById('quizResults').style.display='block';
+}
+function restartQuiz(){document.getElementById('quizSetup').style.display='block';document.getElementById('quizArea').style.display='none';document.getElementById('quizResults').style.display='none'}
+function reviewMistakes(){quizQuestions=shuffleArray(quizMistakes);quizMistakes=[];quizIndex=0;quizScore=0;quizAnswered=false;document.getElementById('quizResults').style.display='none';document.getElementById('quizArea').style.display='block';renderQuestion()}
+</script>
+</body>
+</html>
