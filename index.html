@@ -155,6 +155,18 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line
 .sm2-badge-new{background:#e0e7ff;color:#4f46e5}
 .sm2-badge-due{background:#fee2e2;color:#dc2626}
 .sm2-badge-mature{background:#d1fae5;color:#059669}
+.sm2-badge-leech{background:#1e1b4b;color:#f87171;border:1px solid #f87171}
+.heat-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
+.heat-cell{width:100%;aspect-ratio:1;border-radius:4px;background:var(--border);position:relative}
+.heat-cell.l1{background:#ddd6fe}
+.heat-cell.l2{background:#c4b5fd}
+.heat-cell.l3{background:#a78bfa}
+.heat-cell.l4{background:#8b5cf6}
+.heat-cell.l5{background:#6d28d9}
+.streak-ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--purple) var(--pct), var(--border) 0);display:grid;place-items:center;font-weight:900;font-size:.85rem;color:var(--purple);position:relative}
+.streak-ring span{background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.audio-btn{margin-left:8px;padding:6px 10px;border-radius:50px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:.8rem;font-weight:700;color:var(--purple)}
+.audio-btn:hover{background:var(--purple);color:#fff}
 
 /* ===== QUIZ PAGE ===== */
 .quiz-setup{text-align:center;padding:40px 20px}
@@ -323,6 +335,16 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line
     <button class="filter-chip" id="fcModeAll" onclick="setFCMode('all',this)">📚 All</button>
     <span id="sm2DueBadge" style="font-size:.75rem;font-weight:700;color:var(--coral);align-self:center"></span>
   </div>
+  <div style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px">
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="streak-ring" id="streakRing" style="--pct:0%"><span id="streakNum">0🔥</span></div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--text2)"><div>Daily: <b id="dailyDone">0</b>/<span id="dailyGoal">20</span></div><div style="font-size:.7rem">Streak: <b id="streakDays">0</b> days</div><button class="filter-chip" style="margin-top:4px;padding:4px 8px;font-size:.65rem" onclick="setDailyGoal()">⚙ Goal</button></div>
+    </div>
+    <div style="flex:1;min-width:180px;max-width:320px">
+      <div style="font-size:.7rem;font-weight:800;color:var(--text2)">14-day heatmap • <span id="leechCount" style="color:var(--coral)"></span></div>
+      <div class="heat-grid" id="heatGrid"></div>
+    </div>
+  </div>
   <div class="flashcard-container">
     <div class="flashcard-scene">
       <div class="flashcard-wrapper">
@@ -353,8 +375,10 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line
     </div>
     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center">
       <button class="fc-btn fc-btn-shuffle" onclick="shuffleCards()">🔀 Shuffle</button>
-      <button class="fc-btn fc-btn-review" onclick="reviewDifficult()">📖 Review Difficult</button>
+      <button class="fc-btn fc-btn-review" onclick="reviewDifficult()">📖 Leeches</button>
       <button class="fc-btn fc-btn-reset" onclick="resetCards()">🔄 Restart</button>
+      <button class="fc-btn" style="background:#f3e8ff;color:#7c3aed;border:2px solid #7c3aed" onclick="exportAnki()">⬇ Anki CSV</button>
+      <button class="fc-btn" style="background:#d1fae5;color:#059669;border:2px solid #059669" onclick="exportSM2JSON()">↗ Backup</button>
     </div>
     <details class="sm2-info">
       <summary>🧠 How SM-2 works (tap to learn) — v2 spaced repetition</summary>
@@ -876,11 +900,13 @@ function renderFlashcard(){
   const lb=w.level==='C1'?'badge-c1':'badge-b2';
   const cb=w.category==='Advanced'?'badge-advanced':w.category==='Useful Vocabulary'?'badge-useful':w.category==='Lifesavers'?'badge-lifesaver':'badge-ydt';
   const prompts=["🤔 What does this mean?","✍️ Can you remember the Turkish meaning?","📝 Can you use it in a sentence?","💡 How would you define this?","🎓 What's the academic meaning?"];
+  const isLeech = s.lapses>=3 || s.ef < 1.6;
+  const leechBadge = isLeech? '<span class="sm2-badge sm2-badge-leech">LEECH</span>':'';
   const dueBadge = !s.seen? '<span class="sm2-badge sm2-badge-new">NEW</span>' : daysUntilDue(w.word)<=0? '<span class="sm2-badge sm2-badge-due">DUE</span>' : s.reps>=3? '<span class="sm2-badge sm2-badge-mature">MATURE</span>': '';
-  const meta = s.seen? `EF ${s.ef} • ${s.interval}d • reps ${s.reps} • ${s.lapses? s.lapses+' lapses • ':''}${daysUntilDue(w.word)<=0? 'due now': 'due in '+daysUntilDue(w.word)+'d'}` : 'New — first review';
+  const meta = s.seen? `EF ${s.ef} • ${s.interval}d • reps ${s.reps} • ${s.lapses? s.lapses+' lapses • ':''}${daysUntilDue(w.word)<=0? 'due now': 'due in '+daysUntilDue(w.word)+'d'}${isLeech?' • leech':''}` : 'New — first review';
 
-  document.getElementById('fcFront').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:12px;z-index:1;flex-wrap:wrap;align-items:center"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span>${dueBadge}</div><div class="fc-word">${w.word}</div><div class="fc-pos">${w.partOfSpeech}</div><div class="fc-prompt">${prompts[fcIndex%prompts.length]}</div><div style="margin-top:10px;font-size:.72rem;color:rgba(255,255,255,.7);z-index:1">${meta}</div>`;
-  document.getElementById('fcBack').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span>${dueBadge}</div><div class="fc-turkish">${w.turkishMeaning}</div><div class="fc-def">${w.definition}</div><div class="fc-example"><b>Example:</b> ${w.exampleEn}</div><div class="fc-example-tr">${w.exampleTr}</div><div class="fc-synonym">🔑 Synonym: <b>${w.synonym}</b></div><div class="fc-tip">💡 ${w.tip}</div><div style="margin-top:10px;font-size:.72rem;color:var(--text2);font-weight:700;background:var(--bg);padding:8px;border-radius:8px">SM-2: EF ${s.ef} • interval ${s.interval}d • reps ${s.reps} • ${meta}</div>`;
+  document.getElementById('fcFront').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:12px;z-index:1;flex-wrap:wrap;align-items:center"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span>${dueBadge}${leechBadge}</div><div class="fc-word">${w.word} <button class="audio-btn" onclick="event.stopPropagation(); speakWord('${w.word}')" title="Pronounce">🔊</button></div><div class="fc-pos">${w.partOfSpeech}</div><div class="fc-prompt">${prompts[fcIndex%prompts.length]}</div><div style="margin-top:10px;font-size:.72rem;color:rgba(255,255,255,.7);z-index:1">${meta}</div>`;
+  document.getElementById('fcBack').innerHTML=`<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;align-items:center"><span class="badge ${cb}">${w.category}</span><span class="badge ${lb}">${w.level}</span>${dueBadge}${leechBadge} <button class="audio-btn" onclick="speakWord('${w.word}')">🔊</button></div><div class="fc-turkish">${w.turkishMeaning}</div><div class="fc-def">${w.definition}</div><div class="fc-example"><b>Example:</b> ${w.exampleEn}</div><div class="fc-example-tr">${w.exampleTr}</div><div class="fc-synonym">🔑 Synonym: <b>${w.synonym}</b></div><div class="fc-tip">💡 ${w.tip}</div>${isLeech? '<div style="margin-top:8px;background:#fee2e2;border:1px solid #f87171;color:#991b1b;padding:8px;border-radius:8px;font-size:.75rem;font-weight:700">⚠️ Leech — lapses '+s.lapses+' / EF '+s.ef+'. Try a new mnemonic!</div>':''}<div style="margin-top:10px;font-size:.72rem;color:var(--text2);font-weight:700;background:var(--bg);padding:8px;border-radius:8px">SM-2: EF ${s.ef} • interval ${s.interval}d • reps ${s.reps} • ${meta}</div>`;
   // update interval preview on buttons
   document.getElementById('sm2AgainLbl').textContent=previewInterval(w.word,1)+'d';
   document.getElementById('sm2HardLbl').textContent=previewInterval(w.word,3)+'d';
@@ -910,6 +936,7 @@ function updateFCStats(){
   document.getElementById('fcMature').textContent=nMature;
   document.getElementById('sm2DueBadge').textContent = nDue? nDue+' due now': '';
   document.getElementById('fcProgressBar').style.width=(t?((fcIndex+1)/t)*100:0)+'%';
+  renderHeatmap();
 }
 function nextCard(){if(!fcDeck.length)return;fcIndex=(fcIndex+1)%fcDeck.length;renderFlashcard()}
 function prevCard(){if(!fcDeck.length)return;fcIndex=(fcIndex-1+fcDeck.length)%fcDeck.length;renderFlashcard()}
@@ -917,16 +944,14 @@ function sm2Rate(q){
   if(!fcDeck.length) return;
   const w=fcDeck[fcIndex].word;
   const s=sm2Update(w, q);
+  bumpDaily();
   // keep legacy counters for bar compatibility
   if(q>=4) fcKnown++; else fcLearning++;
   // if due mode, re-sort after rating (word moves to future)
   if(fcMode==='due'){
-    // remove current and resort if not again? keep index
-    // simplest: re-init deck but keep position near
     let pool=currentFCFilter==='all'?[...vocabularyData]:vocabularyData.filter(w=>w.category===currentFCFilter);
     pool.sort((a,b)=> (getSM2(a.word).due||0) - (getSM2(b.word).due||0));
     fcDeck=pool;
-    // find next due index (first due)
     fcIndex=0;
   } else {
     nextCard(); return;
@@ -950,6 +975,88 @@ function resetCards(){
     pool.forEach(w=> delete sm2Store[w.word]);
     saveSM2(); initFlashcards();
   }
+}
+// --- 4 NEW FEATURES (leech already via badges) ---
+const DAILY_KEY='ydt-daily', GOAL_KEY='ydt-goal';
+let dailyStore=JSON.parse(localStorage.getItem(DAILY_KEY)||'{}');
+let dailyGoal=parseInt(localStorage.getItem(GOAL_KEY)||'20');
+function getTodayStr(){ return new Date().toISOString().slice(0,10); }
+function saveDaily(){ localStorage.setItem(DAILY_KEY, JSON.stringify(dailyStore)); localStorage.setItem(GOAL_KEY, String(dailyGoal)); }
+function bumpDaily(){
+  const t=getTodayStr();
+  dailyStore[t]=(dailyStore[t]||0)+1;
+  saveDaily();
+}
+function streakDays(){
+  let c=0; let d=new Date();
+  for(let i=0;i<365;i++){
+    const k=d.toISOString().slice(0,10);
+    if(dailyStore[k]>0){ c++; d.setDate(d.getDate()-1); } else break;
+  }
+  return c;
+}
+function renderHeatmap(){
+  const grid=document.getElementById('heatGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  const today=new Date();
+  for(let i=13;i>=0;i--){
+    const d=new Date(today); d.setDate(today.getDate()-i);
+    const k=d.toISOString().slice(0,10);
+    const v=dailyStore[k]||0;
+    const cell=document.createElement('div');
+    cell.className='heat-cell' + (v===0?'': v<3?' l1': v<6?' l2': v<10?' l3': v<15?' l4':' l5');
+    cell.title=`${k}: ${v} reviews`;
+    grid.appendChild(cell);
+  }
+  const pct=Math.min(100, Math.round(((dailyStore[getTodayStr()]||0)/dailyGoal)*100));
+  const ring=document.getElementById('streakRing');
+  if(ring) ring.style.setProperty('--pct', pct+'%');
+  document.getElementById('dailyDone').textContent=dailyStore[getTodayStr()]||0;
+  document.getElementById('dailyGoal').textContent=dailyGoal;
+  document.getElementById('streakNum').textContent=(streakDays()||0)+'🔥';
+  document.getElementById('streakDays').textContent=streakDays();
+  // leeches count
+  let pool=currentFCFilter==='all'?vocabularyData:vocabularyData.filter(w=>w.category===currentFCFilter);
+  const leeches=pool.filter(w=>{const s=getSM2(w.word); return s.lapses>=3 || s.ef<1.6;}).length;
+  const lc=document.getElementById('leechCount');
+  if(lc) lc.textContent=leeches? leeches+' leeches': '';
+}
+function setDailyGoal(){
+  const v=prompt('Daily goal (reviews):', dailyGoal);
+  if(v===null) return;
+  const n=parseInt(v);
+  if(n>0 && n<=100){ dailyGoal=n; saveDaily(); renderHeatmap(); updateFCStats(); }
+}
+function speakWord(word){
+  // Web Speech API — no copyrighted audio, uses OS voice
+  if(!('speechSynthesis' in window)){ alert('Speech not supported in this browser'); return; }
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang='en-US'; u.rate=0.9;
+  // pick English voice if available
+  const voices=speechSynthesis.getVoices();
+  const en=voices.find(v=>v.lang.startsWith('en'));
+  if(en) u.voice=en;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function exportAnki(){
+  // Anki-compatible TSV: front tab back, plus SM-2 fields
+  const header=['word','turkishMeaning','definition','exampleEn','exampleTr','synonym','category','level','ef','interval','reps','due','lapses'].join('\t')+'\n';
+  let tsv=header;
+  vocabularyData.forEach(w=>{
+    const s=getSM2(w.word);
+    const row=[w.word, w.turkishMeaning, w.definition, w.exampleEn, w.exampleTr, w.synonym, w.category, w.level, s.ef, s.interval, s.reps, s.due? new Date(s.due).toISOString().slice(0,10):'', s.lapses].map(v=> String(v).replace(/\t/g,' ').replace(/\n/g,' ')).join('\t')+'\n';
+    tsv+=row;
+  });
+  const blob=new Blob([tsv],{type:'text/tab-separated-values'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='ydt_anki_sm2.tsv'; a.click(); URL.revokeObjectURL(url);
+}
+function exportSM2JSON(){
+  const data={sm2: sm2Store, daily: dailyStore, goal: dailyGoal, exportedAt: new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='ydt_sm2_backup.json'; a.click(); URL.revokeObjectURL(url);
 }
 function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b}
 

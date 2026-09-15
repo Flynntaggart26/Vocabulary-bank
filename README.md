@@ -83,6 +83,16 @@ due = today + interval * 86400000
 
 Stored per word: `{ef:2.5, interval:0, reps:0, due:0, lapses:0, seen:0}` in `localStorage`. Preview on buttons is computed *before* you tap.
 
+### v2.1 — 4 Extra Features (copyright-safe, original)
+
+**1. 🚩 Leech Detector** — `lapses≥3` or `EF<1.6` → `LEECH` badge (dark purple/red) on card front/back + red warning on back + count in heatmap header. `Review Difficult` now shows leeches first. No data copying, pure SM-2 logic.
+
+**2. 🔥 Streak + Daily Goal + Heatmap** — Daily goal (default 20, editable ⚙), streak ring (conic-gradient `var(--pct)`), 14-day heatmap (5 levels `l1`→`l5` based on reviews/day), `localStorage: ydt-daily` + `ydt-goal`. Shown under Due/All toggle. 100% offline, no tracking.
+
+**3. 🔊 Audio Pronunciation** — `🔊` button on each card (front & back) calls `SpeechSynthesisUtterance` (`en-US`, rate 0.9, picks English voice). **No copyrighted MP3**, uses OS voice (Web Speech API, built-in). `speechSynthesis.cancel()` prevents overlap.
+
+**4. ⬇ Anki Export + Backup** — `⬇ Anki CSV` → `ydt_anki_sm2.tsv` (tab-separated, header `word turkishMeaning ... ef interval reps due lapses`, ready for Anki import), `↗ Backup` → `ydt_sm2_backup.json` (`sm2, daily, goal`). Both 100% your data, no scrape.
+
 ## 🏗️ Technical Details
 
 - **Single HTML file** — no build tools or dependencies
