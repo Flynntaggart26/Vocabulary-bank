@@ -16,14 +16,13 @@ A modern, interactive vocabulary learning app for **Turkish YDT (Yabancı Dil Te
 - Turkish meanings, English definitions, example sentences, and Turkish translations
 - Category and level badges (B2, C1)
 
-### 🃏 Flashcards (Kelime Kartları) — NEW & IMPROVED
-- **Type your answer before revealing** — active recall with typing area
-- **Smooth 3D flip animation** with CSS cubic-bezier easing
-- Category-specific or all-word study modes
-- **"I Know It"** and **"Still Learning"** progress tracking
-- Shuffle mode, previous/next navigation
-- Review difficult words feature
-- Progress bar and live statistics
+### 🃏 Flashcards — SM-2 v2 Spaced Repetition (NEW)
+- **Type your answer before revealing** — active recall with typing area + 3D flip
+- **Anki SM-2 from scratch (vanilla JS):** 4 grades → `Again (1d) / Hard (~3d) / Good (~7d) / Easy (~14d)` with live interval preview. Algorithm: `EF += 0.1 - (5-q)*(0.08+(5-q)*0.02)` (min 1.3), interval 1→6→×EF, due = today+interval.
+- **Due-first mode:** Words due today / overdue shown first (sorted by `due`), `New` badge for unseen, `Mature` for reps≥3. Stored in `localStorage: ydt-sm2-v2` (`ef, interval, reps, due, lapses` per word).
+- Category / All modes, Shuffle, Review Difficult (lapses & due), Prev/Next
+- Progress bar + **New / Due / Mature** stats (replaces Known/Learning)
+- Collapsible **“How SM-2 works”** panel with formula + example (`ambiguity` 1d→6d→15d)
 
 ### 📝 Fill the Blank (Boşluk Doldurma)
 - **130+ exam-style multiple-choice questions** — one for every vocabulary word
@@ -66,10 +65,28 @@ Works on desktop, laptop, tablet, and mobile.
 
 ---
 
+## 🧠 SM-2 Algorithm — How It Works (v2)
+
+**Why:** “Still Learning” wastes time on easy words. SM-2 pushes easy words to weeks, keeps hard words daily — 3× less study.
+
+```js
+// 0-5 scale; we expose 1=Again, 3=Hard, 4=Good, 5=Easy
+EF' = EF + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)) // min 1.3
+if q < 3: reps=0, interval=1, lapses++          // Again → tomorrow
+else:
+  if reps==0: interval=1
+  else if reps==1: interval=6
+  else interval=round(prevInterval * EF)
+  reps++
+due = today + interval * 86400000
+```
+
+Stored per word: `{ef:2.5, interval:0, reps:0, due:0, lapses:0, seen:0}` in `localStorage`. Preview on buttons is computed *before* you tap.
+
 ## 🏗️ Technical Details
 
 - **Single HTML file** — no build tools or dependencies
-- **Pure HTML/CSS/JavaScript** — lightweight and fast
+- **Pure HTML/CSS/JavaScript** — SM-2 is ~40 lines vanilla JS, zero deps, explained in-code (`sm2Update`, `previewInterval`)
 - **Zero dependencies** — works offline
 - **Nunito font** — modern, friendly typography
 - **CSS animations** — card fade-ins, 3D flashcard flips, page transitions, hover effects
