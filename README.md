@@ -15,7 +15,7 @@ To help select vocabulary, I used AI models to review YDT question booklets and 
 - **Vocabulary list** with 120 entries across four categories. Entries include Turkish meanings, English definitions and example sentences.
 - **Flashcards** with typed recall, answer reveal and self-rated review scheduling based on an SM-2-style algorithm.
 - **Fill-in-the-blank practice** with 128 multiple-choice questions, explanations, scoring and mistake review.
-- **Study tools** including category filters, a daily goal, review history, speech synthesis and export options.
+- **Study tools** including category filters, a daily goal, review history, speech synthesis and export or restore options.
 - **Study tips** covering vocabulary review and question-solving approaches.
 
 The word and question counts reflect the current arrays in `index.html`. They may change as the content is revised. Translations, examples and AI-assisted selections should be checked when accuracy matters.
@@ -34,7 +34,7 @@ No account, installation or build step is required. The page can be opened local
 
 The application stores flashcard scheduling, review activity and the daily goal in the browser's local storage. Data belongs to that browser and device. Clearing site data can remove it.
 
-The export controls offer a tab-separated file for flashcard data and a JSON backup. Check the target application's import settings before relying on the exported file. Review intervals depend on the learner's self-rating and prior review history.
+The export controls offer a tab-separated file for flashcard data and a JSON backup. Use **Restore backup** to select a previously exported JSON file. Restoring replaces the current review progress, daily activity and goal after confirmation. Check the target application's import settings before relying on the tab-separated file. Review intervals depend on the learner's self-rating and prior review history. Daily activity uses the device's local date.
 
 ## Technology and structure
 
@@ -42,9 +42,23 @@ The interface, styles, vocabulary, questions and application logic are contained
 
 ```text
 Vocabulary-bank/
-├── index.html    # Study interface, content and client-side logic
-└── README.md     # Project overview and usage
+├── index.html                    # Study interface, content and client-side logic
+├── scripts/check-content.cjs     # Structural checks for words and questions
+├── scripts/test-behavior.cjs     # Tests for backup restore and local dates
+├── LICENSE                       # MIT license
+└── README.md                     # Project overview and usage
 ```
+
+## Checks
+
+With Node.js installed, run the following from the repository root:
+
+```sh
+node scripts/check-content.cjs
+node scripts/test-behavior.cjs
+```
+
+The content check validates data structure, answer options and blank markers. It does not verify translations, exam frequency or whether a question has only one plausible answer. The behavior test covers backup validation, restoration, cancellation, local date formatting and quiz selection.
 
 ## Scope and limitations
 
@@ -57,4 +71,4 @@ Vocabulary-bank/
 
 Corrections to meanings, examples or application behavior are welcome through an issue or pull request. Include enough context and a reliable reference when suggesting a content correction. Do not post personal study data or copyrighted exam material in public issues.
 
-The repository does not currently contain a license file. Please contact the repository owner before reusing its code or content.
+The project is available under the [MIT License](LICENSE). Third-party materials, including any examination content and the externally loaded font, may have separate rights and terms.

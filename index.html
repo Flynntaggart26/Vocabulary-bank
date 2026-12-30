@@ -379,6 +379,8 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line
       <button class="fc-btn fc-btn-reset" onclick="resetCards()">🔄 Restart</button>
       <button class="fc-btn" style="background:#f3e8ff;color:#7c3aed;border:2px solid #7c3aed" onclick="exportAnki()">⬇ Anki CSV</button>
       <button class="fc-btn" style="background:#d1fae5;color:#059669;border:2px solid #059669" onclick="exportSM2JSON()">↗ Backup</button>
+      <button class="fc-btn" type="button" onclick="document.getElementById('backupFile').click()">↙ Restore backup</button>
+      <input id="backupFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(this)">
     </div>
     <details class="sm2-info">
       <summary>🧠 How SM-2 works (tap to learn) — v2 spaced repetition</summary>
@@ -692,7 +694,7 @@ const fillBlankQuestions=[
 {sentence:"The initial results were inconclusive; ________, the team expanded the sample size.",options:["similarly","nonetheless","thus","albeit"],correctAnswer:"thus",explanation:"'Thus' shows a result. Inconclusive results led to expanding the sample.",turkishTranslation:"İlk sonuçlar kesin değildi; bu nedenle ekip örneklemi genişletti."},
 {sentence:"Urban schools have more resources; ________, rural schools produce equally motivated students.",options:["consequently","alternatively","similarly","whereas"],correctAnswer:"whereas",explanation:"'Whereas' shows contrast between two facts.",turkishTranslation:"Kentsel okullar daha fazla kaynaklara sahiptir; oysa kırsal okullar aynı derecede motive öğrenciler yetiştirir."},
 {sentence:"The new policy was controversial; ________, it was implemented without public debate.",options:["nevertheless","thus","moreover","likewise"],correctAnswer:"nevertheless",explanation:"'Nevertheless' shows something happened despite a contrasting fact.",turkishTranslation:"Yeni politika tartışmalıydı; buna rağmen kamuoyu tartışması olmadan uygulandı."},
-{sentence:"______ the considerable progress, significant challenges remain in healthcare.",options:["Whereas","Albeit","Notwithstanding","Alternatively"],correctAnswer:"Notwithstanding",explanation:"'Notwithstanding' means 'in spite of' with a noun phrase.",turkishTranslation:"Kayda değer ilerlemeye rağmen kamu sağlığında önemli zorluklar devam etmektedir."},
+{sentence:"________ the considerable progress, significant challenges remain in healthcare.",options:["Whereas","Albeit","Notwithstanding","Alternatively"],correctAnswer:"Notwithstanding",explanation:"'Notwithstanding' means 'in spite of' with a noun phrase.",turkishTranslation:"Kayda değer ilerlemeye rağmen kamu sağlığında önemli zorluklar devam etmektedir."},
 {sentence:"The experiment failed to replicate; ________, the findings were dismissed.",options:["furthermore","thus","conversely","albeit"],correctAnswer:"thus",explanation:"'Thus' indicates a result. Failure led to dismissal.",turkishTranslation:"Deney tekrarlanamadı; bu nedenle bulgular reddedildi."},
 {sentence:"The university invested in technology; ________, its students outperform national averages.",options:["albeit","hence","similarly","conversely"],correctAnswer:"hence",explanation:"'Hence' means 'for this reason'. Investment is the reason for better performance.",turkishTranslation:"Üniversite teknolojiye yatırım yaptı; dolayısıyla öğrencileri ulusal ortalamaların üzerine çıkıyor."},
 {sentence:"The literature review included recent studies; ________, it also incorporated older research.",options:["consequently","alternatively","albeit","moreover"],correctAnswer:"moreover",explanation:"'Moreover' adds additional information.",turkishTranslation:"Literatür incelemesi son çalışmaları da içeriyordu; ayrıca eski araştırmaları da dahil etti."},
@@ -705,7 +707,7 @@ const fillBlankQuestions=[
 {sentence:"This is ________ the most comprehensive study on bilingual education in the last decade.",options:["evidently","reportedly","arguably","ostensibly"],correctAnswer:"arguably",explanation:"'Arguably' means 'it could reasonably be argued'.",turkishTranslation:"Bu tartışmalı olarak son on yılın en kapsamlı çift dilli eğitim araştırmasıdır."},
 {sentence:"The new policy will ________ reduce fees, though the exact amount isn't confirmed.",options:["irrespective","evidently","admittedly","presumably"],correctAnswer:"presumably",explanation:"'Presumably' means 'based on what is likely'.",turkishTranslation:"Yeni politika muhtemelen ücretleri azaltacak, ancak kesin miktar onaylanmadı."},
 {sentence:"The sample size was small; ________, conclusions should be interpreted with caution.",options:["presumably","admittedly","seemingly","likewise"],correctAnswer:"admittedly",explanation:"'Admittedly' acknowledges a limitation.",turkishTranslation:"Örneklem küçüktü; kabul edilmeli ki sonuçlar dikkatle yorumlanmalıdır."},
-{sentence:"______ the university has decided to postpone the graduation ceremony.",options:["Undoubtedly","Reportedly","Apparently","Irrespective"],correctAnswer:"Apparently",explanation:"'Apparently' means 'it seems that' based on information.",turkishTranslation:"Görünüşe göre üniversite mezuniyet törenini ertelemeye karar vermiş."},
+{sentence:"________ the university has decided to postpone the graduation ceremony.",options:["Despite","Although","Apparently","Unless"],correctAnswer:"Apparently",explanation:"'Apparently' means 'it seems that' based on information.",turkishTranslation:"Görünüşe göre üniversite mezuniyet törenini ertelemeye karar vermiş."},
 {sentence:"The study ________ demonstrates that bilingual students outperform monolingual peers.",options:["apparently","evidently","reportedly","ostensibly"],correctAnswer:"evidently",explanation:"'Evidently' means 'plainly or obviously'.",turkishTranslation:"Çalışma iki dilli öğrencilerin tek dilli akranlarını apaçık geçtiğini göstermektedir."},
 {sentence:"The policy change ________ aims to improve transparency, but critics disagree.",options:["seemingly","notwithstanding","hence","likewise"],correctAnswer:"seemingly",explanation:"'Seemingly' means 'according to appearance'.",turkishTranslation:"Politika değişikliği görünüşte şeffaflığı artırmayı hedefliyor ama eleştirmenler katılıyor."},
 {sentence:"Education is ________ the most powerful tool for social mobility.",options:["conversely","undoubtedly","ostensibly","reportedly"],correctAnswer:"undoubtedly",explanation:"'Undoubtedly' means 'without doubt; certainly'.",turkishTranslation:"Eğitim sosyal hareketlilik için kuşkusuz en güçlü araçtır."},
@@ -749,7 +751,7 @@ const fillBlankQuestions=[
 {sentence:"The proposal had some merit, ________ its implementation would require more funding than planned.",options:["nevertheless","consequently","albeit","moreover"],correctAnswer:"albeit",explanation:"'Albeit' means 'although' and introduces a limiting clause.",turkishTranslation:"Önerinin bazı avantajları vardı, ancak uygulaması daha fazla finansman gerektiriyordu."},
 {sentence:"The university offers online courses; ________, students may also attend classes on campus.",options:["consequently","alternatively","nevertheless","notwithstanding"],correctAnswer:"alternatively",explanation:"'Alternatively' presents another option.",turkishTranslation:"Üniversite çevrimiçi dersler sunar; alternatif olarak öğrenciler kampüste de katılabilir."},
 {sentence:"The government implemented regulations; ________, industrial emissions dropped significantly.",options:["whereas","moreover","consequently","albeit"],correctAnswer:"consequently",explanation:"'Consequently' shows a result. Regulations led to decreased emissions.",turkishTranslation:"Hükümet düzenlemeler uyguladı; sonuç olarak endüstriyel emisyonlar önemli ölçüde düştü."},
-{sentence:"______ the professor's enthusiasm, several students remained skeptical.",options:["Consequently","Despite","Thus","Moreover"],correctAnswer:"Despite",explanation:"'Despite' shows contrast followed by a noun phrase.",turkishTranslation:"Profesörün coşkusuna rağmen birkaç öğrenci şüpheli kaldı."},
+{sentence:"________ the professor's enthusiasm, several students remained skeptical.",options:["Consequently","Despite","Thus","Moreover"],correctAnswer:"Despite",explanation:"'Despite' shows contrast followed by a noun phrase.",turkishTranslation:"Profesörün coşkusuna rağmen birkaç öğrenci şüpheli kaldı."},
 {sentence:"Market analysts ________ that consumer spending will rise next quarter.",options:["resolve","classify","estimate","outline"],correctAnswer:"estimate",explanation:"'Estimate' means to roughly calculate or judge.",turkishTranslation:"Piyasa analistleri tüketici harcamalarının gelecek çeyrek artacağını tahmin ediyor."},
 {sentence:"The library provides digital resources; ________, many students still prefer physical books.",options:["hence","moreover","furthermore","consequently"],correctAnswer:"furthermore",explanation:"'Furthermore' adds additional information.",turkishTranslation:"Kütüphane dijital kaynaklar sağlar; ayrıca birçok öğrenci hâlâ fiziksel kitapları tercih eder."},
 {sentence:"Both methods have strengths; ________, the choice depends on the question.",options:["conversely","similarly","likewise","thus"],correctAnswer:"likewise",explanation:"'Likewise' means 'in the same way'.",turkishTranslation:"Her iki yöntemin güçlü yönleri vardır; aynı şekilde seçim soruya bağlıdır."},
@@ -980,7 +982,13 @@ function resetCards(){
 const DAILY_KEY='ydt-daily', GOAL_KEY='ydt-goal';
 let dailyStore=JSON.parse(localStorage.getItem(DAILY_KEY)||'{}');
 let dailyGoal=parseInt(localStorage.getItem(GOAL_KEY)||'20');
-function getTodayStr(){ return new Date().toISOString().slice(0,10); }
+function localDateKey(date){
+  const year = date.getFullYear();
+  const month = String(date.getMonth()+1).padStart(2,'0');
+  const day = String(date.getDate()).padStart(2,'0');
+  return year+'-'+month+'-'+day;
+}
+function getTodayStr(){ return localDateKey(new Date()); }
 function saveDaily(){ localStorage.setItem(DAILY_KEY, JSON.stringify(dailyStore)); localStorage.setItem(GOAL_KEY, String(dailyGoal)); }
 function bumpDaily(){
   const t=getTodayStr();
@@ -990,7 +998,7 @@ function bumpDaily(){
 function streakDays(){
   let c=0; let d=new Date();
   for(let i=0;i<365;i++){
-    const k=d.toISOString().slice(0,10);
+    const k=localDateKey(d);
     if(dailyStore[k]>0){ c++; d.setDate(d.getDate()-1); } else break;
   }
   return c;
@@ -1002,7 +1010,7 @@ function renderHeatmap(){
   const today=new Date();
   for(let i=13;i>=0;i--){
     const d=new Date(today); d.setDate(today.getDate()-i);
-    const k=d.toISOString().slice(0,10);
+    const k=localDateKey(d);
     const v=dailyStore[k]||0;
     const cell=document.createElement('div');
     cell.className='heat-cell' + (v===0?'': v<3?' l1': v<6?' l2': v<10?' l3': v<15?' l4':' l5');
@@ -1058,6 +1066,53 @@ function exportSM2JSON(){
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a'); a.href=url; a.download='ydt_sm2_backup.json'; a.click(); URL.revokeObjectURL(url);
 }
+async function restoreBackup(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  try {
+    if(file.size > 1024 * 1024) throw new Error('The backup is too large.');
+    const data = JSON.parse(await file.text());
+    const isRecord = value => value && typeof value === 'object' && !Array.isArray(value);
+    if(!isRecord(data) || !isRecord(data.sm2) || !isRecord(data.daily) ||
+       !Number.isInteger(data.goal) || data.goal < 1 || data.goal > 100) throw new Error('Invalid backup format.');
+    const known = new Set(vocabularyData.map(item => item.word));
+    const restored = Object.create(null);
+    for(const [word, state] of Object.entries(data.sm2)){
+      if(!known.has(word) || !isRecord(state)) throw new Error('Unknown or invalid word data.');
+      for(const key of ['ef','interval','reps','due','lapses','seen']){
+        if(typeof state[key] !== 'number' || !Number.isFinite(state[key]) || state[key] < 0) throw new Error('Invalid review data.');
+      }
+      if(state.ef < 1.3) throw new Error('Invalid review data.');
+      restored[word] = {ef:state.ef, interval:state.interval, reps:state.reps, due:state.due, lapses:state.lapses, seen:state.seen};
+      if(state.lastQ !== undefined){
+        if(![1,3,4,5].includes(state.lastQ)) throw new Error('Invalid review rating.');
+        restored[word].lastQ=state.lastQ;
+      }
+    }
+    const daily = Object.create(null);
+    for(const [date, count] of Object.entries(data.daily)){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isInteger(count) || count < 0) throw new Error('Invalid activity data.');
+      daily[date] = count;
+    }
+    if(!confirm('Replace your current review progress and daily goal with this backup?')) return;
+    const previous = [SM2_KEY, DAILY_KEY, GOAL_KEY].map(key => localStorage.getItem(key));
+    try {
+      localStorage.setItem(SM2_KEY, JSON.stringify(restored));
+      localStorage.setItem(DAILY_KEY, JSON.stringify(daily));
+      localStorage.setItem(GOAL_KEY, String(data.goal));
+    } catch(error) {
+      [SM2_KEY, DAILY_KEY, GOAL_KEY].forEach((key, i) => {
+        try { if(previous[i] === null) localStorage.removeItem(key); else localStorage.setItem(key, previous[i]); } catch(_) {}
+      });
+      throw new Error('Could not save the backup in this browser.');
+    }
+    sm2Store=restored; dailyStore=daily; dailyGoal=data.goal;
+    initFlashcards(); renderHeatmap();
+    alert('Backup restored.');
+  } catch(error) {
+    alert('Backup could not be restored: '+error.message);
+  } finally { input.value=''; }
+}
 function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b}
 
 // ======================================================================
@@ -1066,8 +1121,8 @@ function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Ma
 function setQuizCount(n,btn){quizCount=n;document.querySelectorAll('.quiz-options-grid .quiz-opt').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
 function startQuiz(){
   let pool=shuffleArray(fillBlankQuestions);
-  if(!quizCount)quizCount=pool.length;
-  quizQuestions=pool.slice(0,Math.min(quizCount,pool.length));
+  const count = quizCount || pool.length;
+  quizQuestions=pool.slice(0,Math.min(count,pool.length));
   quizIndex=0;quizScore=0;quizMistakes=[];quizAnswered=false;
   document.getElementById('quizSetup').style.display='none';
   document.getElementById('quizArea').style.display='block';
@@ -1082,7 +1137,7 @@ function renderQuestion(){
   document.getElementById('quizBarFill').style.width=((quizIndex/quizQuestions.length)*100)+'%';
   const letters=['A','B','C','D'];
   const sentence=q.sentence.replace('________','<span class="blank">________</span>');
-  let opts='';q.options.forEach((o,i)=>{opts+=`<div class="quiz-option" onclick="selectAnswer('${o}',this)" data-answer="${o}"><span class="opt-letter">${letters[i]}</span><span>${o}</span></div>`});
+  let opts='';q.options.forEach((o,i)=>{opts+=`<button type="button" class="quiz-option" onclick="selectAnswer('${o}',this)" data-answer="${o}"><span class="opt-letter">${letters[i]}</span><span>${o}</span></button>`});
   document.getElementById('quizCard').innerHTML=`<div class="quiz-question-text">${sentence}</div><div class="quiz-options">${opts}</div><div class="quiz-explanation" id="quizExplanation"></div>`;
 }
 function selectAnswer(ans,el){
